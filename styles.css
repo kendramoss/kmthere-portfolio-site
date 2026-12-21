@@ -277,9 +277,10 @@ html.js .graph[data-reveal].in .plexus { opacity: 1; }
 .node-text .attrs { margin-top: 2px; color: var(--blue); font-size: 10.5px; font-weight: 600; }
 .node-note { position: absolute; z-index: 2; bottom: calc(100% + 12px); left: 50%; width: 260px; margin-left: -130px; padding: 12px 14px; line-height: 1.5; text-align: left; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 50% 100%; transition: opacity .25s var(--ease), transform .35s var(--ease); pointer-events: none; }
 .node { transition: opacity .3s var(--ease); }
-.node .dot { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s var(--ease); }
+.node .dot { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s var(--ease), opacity .3s var(--ease); }
 button.node:hover .dot, button.node:focus-visible .dot, button.node[aria-pressed="true"] .dot, a.node:hover .dot { transform: scale(1.14); }
-.graph.is-on button.node:not(.on):not(.near), .graph.is-on .node.proj:not(.near) { opacity: .35; }
+/* fade only the circles of unlinked activities; their text stays readable */
+.graph.is-on button.node:not(.on):not(.near) .dot, .graph.is-on .node.proj:not(.near) .dot { opacity: .3; }
 .edges line.on { stroke: var(--green); stroke-width: 4; }
 .graph.is-on .edges line:not(.on) { opacity: .25; }
 .graph.is-on .node.me .dot { transform: scale(1.06); }
@@ -301,7 +302,6 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
 .stats-key > span { display: inline-flex; align-items: center; gap: 6px; }
 .stats-key i { width: 14px; height: 3px; }
 .s-me { background: var(--blue); } .s-act { background: var(--green); }
-.share-hint { opacity: .8; }
 .stats-key [hidden] { display: none; }
 .stats-body { display: grid; gap: 8px 48px; align-items: center; }
 .hex-wrap { max-width: 420px; margin: 20px auto 0; }
@@ -329,7 +329,6 @@ html.js .graph.has-float .node-note { position: absolute; width: 1px; height: 1p
   html.js .graph[data-reveal] .led { --i: 8; transform: translate(-50%, -50%) scale(.6); }
   html.js .graph[data-reveal].in .node { opacity: 1; transform: none; }
   html.js .graph[data-reveal].in .led { opacity: 1; transform: translate(-50%, -50%); }
-  html.js .graph[data-reveal].in.is-on button.node:not(.on):not(.near), html.js .graph[data-reveal].in.is-on .node.proj:not(.near) { opacity: .35; transition-delay: 0s; }
   html.js .graph[data-reveal].settled .node, html.js .graph[data-reveal].settled .led { transition-delay: 0s; }
 }
 
