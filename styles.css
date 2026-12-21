@@ -258,6 +258,63 @@ html.is-loading .loader {
 @keyframes hop-legR { 0%,8%,32%,40%,64%,72%,96%,100% { transform: none; } 20%,52%,84% { transform: rotate(-22deg); } }
 @keyframes hop-wing { 0%,8%,32%,40%,64%,72%,96%,100% { transform: none; } 20%,52%,84% { transform: rotate(-26deg); } }
 
+/* Moonwalk: glides backward while the feet slide */
+.d-moon .lb-body { animation-name: moon-body; animation-timing-function: linear; }
+.d-moon .lb-legL { animation-name: moon-legL; }
+.d-moon .lb-legR { animation-name: moon-legR; }
+.d-moon .lb-head { animation-name: moon-head; }
+@keyframes moon-body { 0% { transform: none; } 45% { transform: translateX(36px); } 55% { transform: translateX(36px); } 100% { transform: none; } }
+@keyframes moon-legL { 0%,25%,50%,75%,100% { transform: none; } 12.5%,62.5% { transform: rotate(-24deg); } 37.5%,87.5% { transform: rotate(6deg); } }
+@keyframes moon-legR { 0%,25%,50%,75%,100% { transform: none; } 12.5%,62.5% { transform: rotate(6deg); } 37.5%,87.5% { transform: rotate(-24deg); } }
+@keyframes moon-head { 0%,100% { transform: none; } 50% { transform: rotate(14deg); } }
+
+/* Robot: stiff moves on a hard beat */
+.d-robot [class^="lb-"] { animation-timing-function: steps(1, end); }
+.d-robot .lb-body { animation-name: robo-body; }
+.d-robot .lb-head { animation-name: robo-head; }
+.d-robot .lb-wing { animation-name: robo-wing; }
+.d-robot .lb-legL { animation-name: robo-legL; }
+@keyframes robo-body { 0% { transform: none; } 12.5% { transform: translateX(-8px); } 25% { transform: translateX(-8px) translateY(-4px); } 37.5% { transform: none; } 50% { transform: translateX(8px); } 62.5% { transform: translateX(8px) translateY(-4px); } 75% { transform: none; } 87.5% { transform: translateY(-4px); } 100% { transform: none; } }
+@keyframes robo-head { 0% { transform: none; } 12.5% { transform: rotate(-15deg); } 37.5% { transform: none; } 50% { transform: rotate(15deg); } 75% { transform: none; } 100% { transform: none; } }
+@keyframes robo-wing { 0% { transform: none; } 25% { transform: rotate(-45deg); } 37.5% { transform: rotate(-20deg); } 62.5% { transform: rotate(-45deg); } 75% { transform: none; } 100% { transform: none; } }
+@keyframes robo-legL { 0% { transform: none; } 25% { transform: rotate(30deg); } 37.5% { transform: none; } 62.5% { transform: rotate(30deg); } 75% { transform: none; } 100% { transform: none; } }
+
+/* Cancan: high kicks, one leg then the other */
+.d-cancan .lb-body { animation-name: can-body; }
+.d-cancan .lb-legL { animation-name: can-legL; }
+.d-cancan .lb-legR { animation-name: can-legR; }
+.d-cancan .lb-wing { animation-name: can-wing; }
+@keyframes can-body { 0%,25%,50%,75%,100% { transform: none; } 12.5%,37.5%,62.5%,87.5% { transform: translateY(-6px) rotate(-4deg); } }
+@keyframes can-legL { 0%,25%,50%,75%,100% { transform: none; } 12.5%,62.5% { transform: rotate(60deg); } }
+@keyframes can-legR { 0%,25%,50%,75%,100% { transform: none; } 37.5%,87.5% { transform: rotate(60deg); } }
+@keyframes can-wing { 0%,100% { transform: none; } 10%,90% { transform: rotate(-34deg); } }
+
+/* Chicken pecks: quick head pecks and wing flaps */
+.d-peck .lb-head { animation-name: peck-head; }
+.d-peck .lb-body { animation-name: peck-body; }
+.d-peck .lb-wing { animation-name: peck-wing; }
+@keyframes peck-head { 0%,16%,33%,50%,66%,83%,100% { transform: none; } 8%,25%,41%,75%,91% { transform: translate(-6px,8px) rotate(-22deg); } }
+@keyframes peck-body { 0%,16%,33%,50%,66%,83%,100% { transform: none; } 8%,25%,41%,75%,91% { transform: rotate(-6deg); } }
+@keyframes peck-wing { 0%,100% { transform: none; } 50%,58% { transform: rotate(-30deg); } 54%,62% { transform: rotate(-8deg); } }
+
+/* Groove: slow lean side to side, nodding on the beat */
+.d-groove .lb-body { animation-name: grv-body; }
+.d-groove .lb-head { animation-name: grv-head; }
+.d-groove .lb-legL { animation-name: grv-legL; }
+.d-groove .lb-legR { animation-name: grv-legR; }
+@keyframes grv-body { 0%,100% { transform: none; } 25%,75% { transform: rotate(-7deg) translateY(2px); } 50% { transform: rotate(7deg) translateY(2px); } }
+@keyframes grv-head { 0%,25%,50%,75%,100% { transform: none; } 12.5%,37.5%,62.5%,87.5% { transform: rotate(-14deg); } }
+@keyframes grv-legL { 0%,100%,50% { transform: none; } 25%,75% { transform: rotate(12deg); } }
+@keyframes grv-legR { 0%,100% { transform: none; } 50% { transform: rotate(-12deg); } }
+
+/* Shimmy: fast little shake */
+.d-shimmy .lb-body { animation-name: shim-body; }
+.d-shimmy .lb-wing { animation-name: shim-wing; }
+.d-shimmy .lb-head { animation-name: shim-head; }
+@keyframes shim-body { 0%,100% { transform: none; } 5%,15%,25%,35%,45%,55%,65%,75%,85% { transform: translateX(-4px); } 10%,20%,30%,40%,50%,60%,70%,80%,90% { transform: translateX(4px); } }
+@keyframes shim-wing { 0%,100% { transform: none; } 10%,30%,50%,70%,90% { transform: rotate(-16deg); } 20%,40%,60%,80% { transform: rotate(-4deg); } }
+@keyframes shim-head { 0%,100% { transform: none; } 20%,60% { transform: rotate(-8deg); } 40%,80% { transform: rotate(8deg); } }
+
 /* Ta-da: every dance ends here */
 .loader.tada [class^="lb-"] { animation-duration: .45s; animation-timing-function: cubic-bezier(.22,1,.36,1); animation-fill-mode: forwards; }
 .loader.tada .lb-body { animation-name: tada-body; }
