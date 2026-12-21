@@ -268,17 +268,6 @@ html.is-loading .loader {
 @keyframes moon-legR { 0%,25%,50%,75%,100% { transform: none; } 12.5%,62.5% { transform: rotate(6deg); } 37.5%,87.5% { transform: rotate(-24deg); } }
 @keyframes moon-head { 0%,100% { transform: none; } 50% { transform: rotate(14deg); } }
 
-/* Robot: stiff moves on a hard beat */
-.d-robot [class^="lb-"] { animation-timing-function: steps(1, end); }
-.d-robot .lb-body { animation-name: robo-body; }
-.d-robot .lb-head { animation-name: robo-head; }
-.d-robot .lb-wing { animation-name: robo-wing; }
-.d-robot .lb-legL { animation-name: robo-legL; }
-@keyframes robo-body { 0% { transform: none; } 12.5% { transform: translateX(-8px); } 25% { transform: translateX(-8px) translateY(-4px); } 37.5% { transform: none; } 50% { transform: translateX(8px); } 62.5% { transform: translateX(8px) translateY(-4px); } 75% { transform: none; } 87.5% { transform: translateY(-4px); } 100% { transform: none; } }
-@keyframes robo-head { 0% { transform: none; } 12.5% { transform: rotate(-15deg); } 37.5% { transform: none; } 50% { transform: rotate(15deg); } 75% { transform: none; } 100% { transform: none; } }
-@keyframes robo-wing { 0% { transform: none; } 25% { transform: rotate(-45deg); } 37.5% { transform: rotate(-20deg); } 62.5% { transform: rotate(-45deg); } 75% { transform: none; } 100% { transform: none; } }
-@keyframes robo-legL { 0% { transform: none; } 25% { transform: rotate(30deg); } 37.5% { transform: none; } 62.5% { transform: rotate(30deg); } 75% { transform: none; } 100% { transform: none; } }
-
 /* Cancan: high kicks, one leg then the other */
 .d-cancan .lb-body { animation-name: can-body; }
 .d-cancan .lb-legL { animation-name: can-legL; }

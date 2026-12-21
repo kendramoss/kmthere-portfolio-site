@@ -83,7 +83,7 @@ document.addEventListener("keydown", (e) => {
   const root = document.documentElement;
   const loader = document.querySelector('.loader');
   if (!loader || !root.classList.contains('is-loading')) return;
-  const dances = ['tap', 'step', 'wiggle', 'hop', 'moon', 'robot', 'cancan', 'peck', 'groove', 'shimmy'];
+  const dances = ['tap', 'step', 'wiggle', 'hop', 'moon', 'cancan', 'peck', 'groove', 'shimmy'];
   loader.classList.add('d-' + dances[Math.floor(Math.random() * dances.length)]);
   const timers = [];
   const done = () => {
