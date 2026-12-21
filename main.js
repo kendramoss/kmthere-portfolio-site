@@ -202,15 +202,37 @@ document.addEventListener("keydown", (e) => {
   box.append(svg);
 
   const key = document.querySelector('.share-key'), hint = document.querySelector('.share-hint'), name = document.querySelector('[data-share-name]');
-  const nodes = [...document.querySelectorAll('[data-graph] button.node')];
+  const graph = document.querySelector('[data-graph]');
+  const nodes = [...graph.querySelectorAll('button.node')];
+  const lines = [...graph.querySelectorAll('.edges line')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  graph.addEventListener('transitionend', () => graph.classList.add('settled'), { once: true });
+  setTimeout(() => graph.classList.add('settled'), 3000);
+  // The green shape grows out of the centre and slides from one activity's shape to the next
+  let cur = Array(6).fill(0), raf;
+  const morph = (to, done) => {
+    cancelAnimationFrame(raf);
+    if (still) { cur = to; share.setAttribute('points', poly(cur)); return done && done(); }
+    const from = cur.slice(), t0 = performance.now(), ms = 520;
+    const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / ms), e = ease(t);
+      cur = from.map((f, i) => f + (to[i] - f) * e);
+      share.setAttribute('points', poly(cur));
+      if (t < 1) raf = requestAnimationFrame(step); else if (done) done();
+    };
+    raf = requestAnimationFrame(step);
+  };
   let pinned = null;
   const show = (btn) => {
-    nodes.forEach((b) => b.setAttribute('aria-pressed', String(b === btn && b === pinned)));
-    if (!btn) { share.setAttribute('opacity', 0); key.hidden = true; hint.hidden = false; return; }
+    nodes.forEach((b) => { b.setAttribute('aria-pressed', String(b === btn && b === pinned)); b.classList.toggle('on', b === btn); });
+    lines.forEach((l) => l.classList.toggle('on', !!btn && l.dataset.to === btn.dataset.act));
+    graph.classList.toggle('is-on', !!btn);
+    if (!btn) { key.hidden = true; hint.hidden = false; morph(Array(6).fill(0), () => { if (!graph.classList.contains('is-on')) share.setAttribute('opacity', 0); }); return; }
     const builds = BUILDS[btn.dataset.act] || [];
     // An activity's share: up to 4 (capped at my overall score) where it builds a stat, 1 where it doesn't
-    share.setAttribute('points', poly(STATS.map(([s, v]) => (builds.includes(s) ? Math.min(v, 4) : 1))));
     share.setAttribute('opacity', 1);
+    morph(STATS.map(([s, v]) => (builds.includes(s) ? Math.min(v, 4) : 1)));
     name.textContent = btn.querySelector('strong').textContent;
     key.hidden = false; hint.hidden = true;
   };
@@ -221,4 +243,22 @@ document.addEventListener("keydown", (e) => {
     b.addEventListener('blur', () => show(pinned));
     b.addEventListener('click', () => { pinned = pinned === b ? null : b; show(pinned || b); b.setAttribute('aria-pressed', String(pinned === b)); });
   });
+  // Blue shape grows in when the stats come into view
+  const me = svg.querySelector('polygon[stroke="#1f4fff"]');
+  if (!still && 'IntersectionObserver' in window) {
+    const target = STATS.map((s) => s[1]);
+    me.setAttribute('points', poly(Array(6).fill(0)));
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - t, 3);
+        me.setAttribute('points', poly(target.map((v) => v * e)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: .4 });
+    io.observe(svg);
+  }
 })();

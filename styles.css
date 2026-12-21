@@ -252,8 +252,14 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 .node-text { display: flex; flex-direction: column; padding: 2px 6px; border-radius: 4px; background: var(--white); font-size: 13px; line-height: 1.4; }
 .node-text > span { color: var(--muted); font-size: 12px; }
 .node-text .attrs { margin-top: 3px; color: var(--blue); font-size: 11px; font-weight: 600; }
-.node-note { position: absolute; z-index: 2; bottom: calc(100% + 10px); left: 50%; width: 260px; margin-left: -130px; padding: 12px 14px; line-height: 1.5; text-align: left; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; opacity: 0; transform: translateY(4px); transition: opacity .2s var(--ease), transform .2s var(--ease); pointer-events: none; }
-button.node:hover .dot, button.node:focus-visible .dot, button.node[aria-pressed="true"] .dot, a.node:hover .dot { transform: scale(1.06); }
+.node-note { position: absolute; z-index: 2; bottom: calc(100% + 12px); left: 50%; width: 260px; margin-left: -130px; padding: 12px 14px; line-height: 1.5; text-align: left; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 50% 100%; transition: opacity .25s var(--ease), transform .35s var(--ease); pointer-events: none; }
+.node { transition: opacity .3s var(--ease); }
+.node .dot { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s var(--ease); }
+button.node:hover .dot, button.node:focus-visible .dot, button.node[aria-pressed="true"] .dot, a.node:hover .dot { transform: scale(1.14); }
+.graph.is-on button.node:not(.on), .graph.is-on .node.proj { opacity: .4; }
+.edges line.on { stroke: var(--green); stroke-width: 4; }
+.graph.is-on .edges line:not(.on) { opacity: .25; }
+.graph.is-on .node.me .dot { transform: scale(1.06); }
 button.node[aria-pressed="true"] .dot { box-shadow: 0 0 0 4px var(--white), 0 0 0 7px var(--green); }
 button.node.past[aria-pressed="true"] .dot { box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 4px var(--white), 0 0 0 7px var(--green); }
 button.node:hover .node-note, button.node:focus-visible .node-note, button.node[aria-pressed="true"] .node-note { opacity: 1; transform: none; }
@@ -283,6 +289,19 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
 @media (min-width: 1100px) and (max-width: 1559px) {
   .stats { display: grid; grid-template-columns: 420px 1fr; grid-template-areas: "head head" "key key" "hex table" "hex rule"; column-gap: 48px; align-items: start; }
   .stats-head { grid-area: head; } .stats-key { grid-area: key; } .hex-wrap { grid-area: hex; margin: 20px 0 0; } .stats-table { grid-area: table; margin-top: 28px; } .stats-rule { grid-area: rule; }
+}
+
+/* Map draws itself in: lines grow out from me, then each activity pops in */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .graph[data-reveal] .edges line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s cubic-bezier(.65, 0, .35, 1) calc(.2s + var(--i) * .08s), stroke .2s var(--ease), opacity .2s var(--ease); }
+  html.js .graph[data-reveal].in .edges line { stroke-dashoffset: 0; }
+  html.js .graph[data-reveal] .node, html.js .graph[data-reveal] .led { opacity: 0; transform: scale(.6); transition: opacity .5s var(--ease) calc(.45s + var(--i, 0) * .08s), transform .6s cubic-bezier(.34, 1.56, .64, 1) calc(.45s + var(--i, 0) * .08s); }
+  html.js .graph[data-reveal] .node.me { --i: -4; }
+  html.js .graph[data-reveal] .led { --i: 8; transform: translate(-50%, -50%) scale(.6); }
+  html.js .graph[data-reveal].in .node { opacity: 1; transform: none; }
+  html.js .graph[data-reveal].in .led { opacity: 1; transform: translate(-50%, -50%); }
+  html.js .graph[data-reveal].in.is-on button.node:not(.on), html.js .graph[data-reveal].in.is-on .node.proj { opacity: .4; transition-delay: 0s; }
+  html.js .graph[data-reveal].settled .node, html.js .graph[data-reveal].settled .led { transition-delay: 0s; }
 }
 
 /* Phones: the graph becomes a list of activities */
