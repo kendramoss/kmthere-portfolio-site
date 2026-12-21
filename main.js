@@ -262,3 +262,77 @@ document.addEventListener("keydown", (e) => {
     io.observe(svg);
   }
 })();
+
+// Work: the main project changes every 6 s (soft crossfade). Pick a card to show it now.
+// Hovering or focusing the main project pauses it; reduced motion never changes it on its own.
+(function () {
+  const feat = document.querySelector('[data-feature]');
+  if (!feat) return;
+  const slides = [...feat.querySelectorAll('.slide')];
+  const picks = [...feat.querySelectorAll('.pick')];
+  const strip = feat.querySelector('[data-strip]');
+  const stage = feat.querySelector('.stage');
+  const pauseBtn = feat.querySelector('[data-pause]');
+  const prev = feat.querySelector('[data-prev]'), next = feat.querySelector('[data-next]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MS = 6000;
+  let cur = 0, timer = null, left = MS, started = 0, inView = false, hovering = false, stopped = false;
+
+  const keepInStrip = (el) => {
+    const a = el.offsetLeft - strip.offsetLeft, b = a + el.offsetWidth;
+    if (a < strip.scrollLeft || b > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: a, behavior: still ? 'auto' : 'smooth' });
+  };
+  const show = (i, fromUser) => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { const on = k === cur; s.classList.toggle('is-on', on); s.toggleAttribute('inert', !on); on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true'); });
+    picks.forEach((p, k) => { p.classList.toggle('is-on', k === cur); p.setAttribute('aria-current', String(k === cur)); });
+    // restart the progress bar
+    const bar = picks[cur].querySelector('.bar span'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    if (!fromUser || !hovering) keepInStrip(picks[cur]);
+    left = MS; schedule();
+  };
+  const running = () => !still && !stopped && inView && !hovering;
+  const schedule = () => {
+    clearTimeout(timer);
+    feat.classList.toggle('playing', !still && !stopped);
+    feat.classList.toggle('paused', !running());
+    if (!running()) return;
+    started = performance.now();
+    timer = setTimeout(() => show(cur + 1), left);
+  };
+  const hold = () => { if (timer && running()) left -= performance.now() - started; clearTimeout(timer); timer = null; };
+
+  picks.forEach((p, k) => p.addEventListener('click', () => show(k, true)));
+  stage.addEventListener('mouseenter', () => { hold(); hovering = true; schedule(); });
+  stage.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+  stage.addEventListener('focusin', () => { hold(); hovering = true; schedule(); });
+  stage.addEventListener('focusout', () => { hovering = false; schedule(); });
+  pauseBtn.addEventListener('click', () => {
+    hold(); stopped = !stopped;
+    pauseBtn.setAttribute('aria-label', stopped ? 'Play the slideshow' : 'Pause the slideshow');
+    pauseBtn.firstElementChild.textContent = stopped ? '▶' : '❚❚';
+    schedule();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v === inView) return; if (!v) hold(); inView = v; schedule(); }, { threshold: .35 }).observe(stage);
+  } else { inView = true; }
+
+  // Arrows scroll the row by one card; they grey out at each end
+  const step = () => picks[0].offsetWidth + 24;
+  prev.addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: still ? 'auto' : 'smooth' }));
+  next.addEventListener('click', () => strip.scrollBy({ left: step(), behavior: still ? 'auto' : 'smooth' }));
+  const ends = () => { prev.disabled = strip.scrollLeft < 4; next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4; };
+  strip.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+
+  // Drag the row sideways with a mouse (touch already scrolls)
+  let down = null;
+  strip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) down = { x: e.clientX, s: strip.scrollLeft, moved: false }; });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    if (!down.moved && Math.abs(dx) > 6) { down.moved = true; strip.classList.add('dragging'); }
+    if (down.moved) strip.scrollLeft = down.s - dx;
+  });
+  addEventListener('pointerup', () => { if (down && down.moved) setTimeout(() => strip.classList.remove('dragging'), 0); down = null; });
+  schedule();
+})();

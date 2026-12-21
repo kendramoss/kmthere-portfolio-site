@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -69,37 +69,66 @@
     </ul>
   </section>
 
-  <!-- Work: copy one <a class="card"> per project; thumbnails are 1200x900 in assets/work -->
+  <!-- Work: each project needs one <article class="slide"> and one <button class="pick"> with the next data-i; thumbnails are 1200x900 in assets/work -->
   <section class="work pad" id="work">
     <div class="sec-head">
       <h2>Selected<br>work</h2>
+      <span class="label">4 projects</span>
     </div>
-    <div class="grid">
-      <a class="card" data-reveal href="https://github.com/kendramoss/wassup-hackathon-2026">
-        <div class="media" style="--bg:#1f4fff;--fg:#fff"><img src="assets/work/undelabs.jpg?v=2" alt="UndeLabs drawing: a heat gun taken apart, each part labelled with the country it is made in" loading="lazy" width="1200" height="900"></div>
-        <div class="cap"><strong>UndeLabs <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Manufacturing · 2026</span></div>
-        <p class="what">Shows the US country of origin Customs would likely give a product, and which factory moves would change it.</p>
-        <p class="result"><b>90.2%</b> correct on 377 US Customs rulings it had not seen</p>
-        <p class="note">Opens the code on GitHub. The live demo is offline.</p>
-      </a>
-      <a class="card" data-reveal href="https://kendramoss.github.io/vicis-works/">
-        <div class="media" style="--bg:#19c37d;--fg:#0b1220"><img src="assets/work/vicis-works.jpg?v=3" alt="Vicis Works cover: three cartoon factory workers in hard hats beside the Vicis Works logo" loading="lazy" width="1200" height="900"></div>
-        <div class="cap"><strong>Vicis Works <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Shift handovers · 2026</span></div>
-        <p class="what">Factory shift handovers built from Jira. The next supervisor reads and signs what matters before taking over.</p>
-        <p class="result">AI agents can draft a handover. <b>Only a person can sign it.</b></p>
-      </a>
-      <a class="card" data-reveal href="https://kendramoss.github.io/exsi-lexsi-hackathon/demo/?run=final-fresh">
-        <div class="media" style="--bg:#dfe7ff;--fg:#1f4fff"><img src="assets/work/evidencetune.jpg?v=3" alt="EvidenceTune: See the work, with links to the model, the test cases and the training code" loading="lazy" width="1200" height="900"></div>
-        <div class="cap"><strong>EvidenceTune <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Machine learning · 2026</span></div>
-        <p class="what">AI models give in when you argue. EvidenceTune trains one to change its answer only for real evidence.</p>
-        <p class="result">Asks for the source <b>2.6×</b> as often as plain training</p>
-      </a>
-      <a class="card" data-reveal href="https://kendramoss.github.io/open-point/">
-        <div class="media" style="--bg:#dbf6e9;--fg:#0c6b43"><img src="assets/work/open-point.jpg?v=2" alt="open-point lesson: an arrow shows the move e4, with the note: take the centre and open lines for your queen and bishop" loading="lazy" width="1200" height="900"></div>
-        <div class="cap"><strong>open-point <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Chess trainer · 2026</span></div>
-        <p class="what">A chess opening trainer made for beginners, not experts.</p>
-        <p class="result">Learn, review and track openings, <b>synced across devices</b></p>
-      </a>
+    <div class="feature" data-feature>
+      <div class="stage" aria-live="polite">
+        <article class="slide is-on" id="slide-0">
+          <a class="slide-media" href="https://github.com/kendramoss/wassup-hackathon-2026" tabindex="-1"><img src="assets/work/undelabs.jpg?v=2" alt="UndeLabs drawing: a heat gun taken apart, each part labelled with the country it is made in" width="1200" height="900"></a>
+          <div class="slide-text">
+            <span class="label slide-cat"><span class="num">01</span>Manufacturing · 2026</span>
+            <h3><a href="https://github.com/kendramoss/wassup-hackathon-2026">UndeLabs <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></a></h3>
+            <p class="what">Shows the US country of origin Customs would likely give a product, and which factory moves would change it.</p>
+            <p class="result"><span class="sq" aria-hidden="true"></span><span><b>90.2%</b> correct on 377 US Customs rulings it had not seen</span></p>
+            <p class="note">Opens the code on GitHub. The live demo is offline.</p>
+          </div>
+        </article>
+        <article class="slide" id="slide-1" aria-hidden="true" inert>
+          <a class="slide-media" href="https://kendramoss.github.io/vicis-works/" tabindex="-1"><img src="assets/work/vicis-works.jpg?v=3" alt="Vicis Works cover: three cartoon factory workers in hard hats beside the Vicis Works logo" width="1200" height="900" loading="lazy"></a>
+          <div class="slide-text">
+            <span class="label slide-cat"><span class="num">02</span>Shift handovers · 2026</span>
+            <h3><a href="https://kendramoss.github.io/vicis-works/">Vicis Works <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></a></h3>
+            <p class="what">Factory shift handovers built from Jira. The next supervisor reads and signs what matters before taking over.</p>
+            <p class="result"><span class="sq" aria-hidden="true"></span><span>AI agents can draft a handover. <b>Only a person can sign it.</b></span></p>
+          </div>
+        </article>
+        <article class="slide" id="slide-2" aria-hidden="true" inert>
+          <a class="slide-media" href="https://kendramoss.github.io/exsi-lexsi-hackathon/demo/?run=final-fresh" tabindex="-1"><img src="assets/work/evidencetune.jpg?v=3" alt="EvidenceTune: See the work, with links to the model, the test cases and the training code" width="1200" height="900" loading="lazy"></a>
+          <div class="slide-text">
+            <span class="label slide-cat"><span class="num">03</span>Machine learning · 2026</span>
+            <h3><a href="https://kendramoss.github.io/exsi-lexsi-hackathon/demo/?run=final-fresh">EvidenceTune <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></a></h3>
+            <p class="what">AI models give in when you argue. EvidenceTune trains one to change its answer only for real evidence.</p>
+            <p class="result"><span class="sq" aria-hidden="true"></span><span>Asks for the source <b>2.6×</b> as often as plain training</span></p>
+          </div>
+        </article>
+        <article class="slide" id="slide-3" aria-hidden="true" inert>
+          <a class="slide-media" href="https://kendramoss.github.io/open-point/" tabindex="-1"><img src="assets/work/open-point.jpg?v=2" alt="open-point lesson: an arrow shows the move e4, with the note: take the centre and open lines for your queen and bishop" width="1200" height="900" loading="lazy"></a>
+          <div class="slide-text">
+            <span class="label slide-cat"><span class="num">04</span>Chess trainer · 2026</span>
+            <h3><a href="https://kendramoss.github.io/open-point/">open-point <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></a></h3>
+            <p class="what">A chess opening trainer made for beginners, not experts.</p>
+            <p class="result"><span class="sq" aria-hidden="true"></span><span>Learn, review and track openings, <b>synced across devices</b></span></p>
+          </div>
+        </article>
+      </div>
+      <div class="strip-head">
+        <span class="label">All projects · scroll sideways or drag</span>
+        <span class="strip-ctl">
+          <button class="ctl" type="button" data-pause aria-label="Pause the slideshow"><span aria-hidden="true">❚❚</span></button>
+          <button class="ctl" type="button" data-prev aria-label="Scroll back">←</button>
+          <button class="ctl" type="button" data-next aria-label="Scroll forward">→</button>
+        </span>
+      </div>
+      <div class="strip" data-strip>
+        <button class="pick is-on" type="button" data-i="0" aria-controls="slide-0" aria-current="true"><span class="bar"><span></span></span><img src="assets/work/undelabs.jpg?v=2" alt="" width="1200" height="900" loading="lazy"><span class="pick-cap"><strong>UndeLabs</strong><span class="label">Manufacturing</span></span></button>
+        <button class="pick" type="button" data-i="1" aria-controls="slide-1" aria-current="false"><span class="bar"><span></span></span><img src="assets/work/vicis-works.jpg?v=3" alt="" width="1200" height="900" loading="lazy"><span class="pick-cap"><strong>Vicis Works</strong><span class="label">Shift handovers</span></span></button>
+        <button class="pick" type="button" data-i="2" aria-controls="slide-2" aria-current="false"><span class="bar"><span></span></span><img src="assets/work/evidencetune.jpg?v=3" alt="" width="1200" height="900" loading="lazy"><span class="pick-cap"><strong>EvidenceTune</strong><span class="label">Machine learning</span></span></button>
+        <button class="pick" type="button" data-i="3" aria-controls="slide-3" aria-current="false"><span class="bar"><span></span></span><img src="assets/work/open-point.jpg?v=2" alt="" width="1200" height="900" loading="lazy"><span class="pick-cap"><strong>open-point</strong><span class="label">Chess trainer</span></span></button>
+      </div>
     </div>
   </section>
 
@@ -184,6 +213,6 @@
   </main>
 </div>
 
-  <script src="main.js?v=13"></script>
+  <script src="main.js?v=14"></script>
 </body>
 </html>
