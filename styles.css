@@ -318,7 +318,7 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
 .float-note { position: absolute; left: 0; top: 0; z-index: 5; width: 260px; padding: 12px 14px; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity .2s var(--ease); }
 .float-note.show { opacity: 1; }
 .float-note strong { display: block; margin-bottom: 2px; font-size: 14px; }
-html.js .graph.has-float .node-note { display: none; }
+html.js .graph.has-float .node-note { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; opacity: 1; }
 
 /* Map draws itself in: lines grow out from me, then each activity pops in */
 @media (prefers-reduced-motion: no-preference) {
@@ -518,7 +518,7 @@ html.is-loading .loader {
 /* One section per screen on laptops and desktops: each scroll snaps to the next section */
 @media (min-width: 1000px) and (min-height: 600px) {
   html { scroll-snap-type: y mandatory; }
-  .content > section, .content > footer { box-sizing: border-box; height: 100vh; height: 100svh; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-block: clamp(28px, 6svh, 72px); }
+  .content > section, .content > footer { box-sizing: border-box; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(28px, 6svh, 72px); }
   .content > .hero { justify-content: flex-start; padding-block: 64px 40px; }
   .contact .hello { margin-top: auto; }
   .contact .foot { margin-top: auto; }

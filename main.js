@@ -276,7 +276,7 @@ document.addEventListener("keydown", (e) => {
   const prev = feat.querySelector('[data-prev]'), next = feat.querySelector('[data-next]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MS = 6000;
-  let cur = 0, timer = null, left = MS, started = 0, inView = false, hovering = false, stopped = false;
+  let cur = 0, timer = null, left = MS, started = 0, inView = false, hovering = false, stopped = false, announce = false;
 
   const keepInStrip = (el) => {
     const a = el.offsetLeft - strip.offsetLeft, b = a + el.offsetWidth;
@@ -296,13 +296,15 @@ document.addEventListener("keydown", (e) => {
     clearTimeout(timer);
     feat.classList.toggle('playing', !still && !stopped);
     feat.classList.toggle('paused', !running());
+    // Screen readers hear the change only when someone chose it, never while it rotates on its own
+    stage.setAttribute('aria-live', announce || still || stopped ? 'polite' : 'off');
     if (!running()) return;
     started = performance.now();
-    timer = setTimeout(() => show(cur + 1), left);
+    timer = setTimeout(() => { announce = false; show(cur + 1); }, left);
   };
   const hold = () => { if (timer && running()) left -= performance.now() - started; clearTimeout(timer); timer = null; };
 
-  picks.forEach((p, k) => p.addEventListener('click', () => show(k, true)));
+  picks.forEach((p, k) => p.addEventListener('click', () => { announce = true; show(k, true); }));
   stage.addEventListener('mouseenter', () => { hold(); hovering = true; schedule(); });
   stage.addEventListener('mouseleave', () => { hovering = false; schedule(); });
   stage.addEventListener('focusin', () => { hold(); hovering = true; schedule(); });
