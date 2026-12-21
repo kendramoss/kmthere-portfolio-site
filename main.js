@@ -87,7 +87,7 @@ document.addEventListener("keydown", (e) => {
   }
 })();
 
-// Loader: first visit per tab session only. Picks a random dance, then ta-da, then the page.
+// Loader: first visit per tab session only. Picks a random dance, then ta-da, then squares carry the page in.
 (function () {
   const root = document.documentElement;
   const loader = document.querySelector('.loader');
@@ -95,24 +95,51 @@ document.addEventListener("keydown", (e) => {
   const dances = ['tap', 'step', 'wiggle', 'hop', 'moon', 'cancan', 'peck', 'groove', 'shimmy'];
   loader.classList.add('d-' + dances[Math.floor(Math.random() * dances.length)]);
   const timers = [];
+  let leaving = false;
   const done = () => {
     timers.forEach(clearTimeout);
     root.classList.remove('is-loading');
     loader.remove();
-    document.dispatchEvent(new Event('intro'));
     try { sessionStorage.setItem('danced', '1'); } catch (e) {}
   };
+  // Squares: each cell waits by its distance from the bird, with a little ordered dither so the edge is not a perfect circle
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const COLORS = Array(14).fill('#1f4fff').concat(Array(5).fill('#19c37d'), ['#0b1220']);
+  const SPREAD = .35, CELL = .35; // seconds: how long the wave takes to cross the screen, and how long one cell takes
   const leave = () => {
-    loader.classList.add('cover', 'leave');
-    timers.push(setTimeout(done, 650));
+    if (leaving) return;
+    leaving = true;
+    timers.forEach(clearTimeout);
+    const cell = innerWidth < 600 ? 32 : 40, W = innerWidth, H = innerHeight;
+    const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+    const b = loader.querySelector('.loader-bird').getBoundingClientRect();
+    const ox = b.left + b.width / 2, oy = b.top + b.height / 2;
+    const maxd = Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => Math.hypot(x - ox, y - oy)));
+    const grid = document.createElement('div');
+    grid.className = 'loader-squares';
+    grid.style.gridTemplateColumns = `repeat(${cols}, ${cell}px)`;
+    grid.style.gridAutoRows = cell + 'px';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const d = Math.hypot((c + .5) * cell - ox, (r + .5) * cell - oy) / maxd * SPREAD * .88 + BAYER[(r & 3) * 4 + (c & 3)] / 16 * SPREAD * .12;
+      const i = document.createElement('i');
+      i.style.setProperty('--d', d.toFixed(3) + 's');
+      i.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      grid.append(i);
+    }
+    loader.append(grid);
+    void grid.offsetWidth;
+    grid.classList.add('in');
+    const full = (SPREAD + CELL) * 1000;
+    // Every cell is full: swap the page in behind them, then shrink them away in the same order
+    setTimeout(() => loader.classList.add('swapped'), full);
+    setTimeout(() => { grid.classList.replace('in', 'out'); document.dispatchEvent(new Event('intro')); }, full + 100);
+    setTimeout(done, full * 2 + 150);
   };
   timers.push(setTimeout(() => loader.classList.add('tada'), 1600));
-  timers.push(setTimeout(() => loader.classList.add('cover'), 2250));
-  timers.push(setTimeout(() => loader.classList.add('leave'), 2750));
-  timers.push(setTimeout(done, 3400));
-  // Click or any key skips it
-  loader.addEventListener('click', () => { timers.forEach(clearTimeout); leave(); });
-  addEventListener('keydown', function skip() { removeEventListener('keydown', skip); if (loader.isConnected) { timers.forEach(clearTimeout); leave(); } });
+  timers.push(setTimeout(leave, 2250));
+  // Click or any key skips straight to the squares
+  loader.addEventListener('click', leave);
+  addEventListener('keydown', function skip() { removeEventListener('keydown', skip); if (loader.isConnected) leave(); });
 })();
 
 // First screen: heading rises, "complicated" settles, the scribble under "easy to use" uncoils

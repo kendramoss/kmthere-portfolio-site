@@ -363,7 +363,6 @@ html.is-loading .loader {
   background: #ffffff; cursor: pointer;
   transition: transform .6s cubic-bezier(.65,0,.35,1);
 }
-.loader.leave { transform: translateY(-100%); }
 .loader-stage { display: flex; flex-direction: column; align-items: center; }
 .loader-bird { width: 150px; height: 166px; overflow: visible; }
 .loader-shadow { width: 72px; height: 6px; margin-top: -22px; border-radius: 50%; background: rgb(11 18 32 / .12); }
@@ -372,8 +371,6 @@ html.is-loading .loader {
 .loader-label .ll-2 { opacity: 0; transform: translateY(6px); }
 .loader.tada .ll-1 { opacity: 0; }
 .loader.tada .ll-2 { opacity: 1; transform: none; }
-.loader-curtain { position: absolute; inset: 0; background: var(--blue); transform: translateY(100%); transition: transform .5s cubic-bezier(.22,1,.36,1); }
-.loader.cover .loader-curtain { transform: none; }
 
 .lb-body { transform-origin: 40px 104px; }
 .lb-legL { transform-origin: 34px 84px; }
@@ -496,6 +493,13 @@ html.is-loading .loader {
 .side-top:hover .side-mark, .hello:hover .perch { animation: hop-once .8s var(--ease); }
 
 /* Loader skip hint */
+/* Loader exit: squares grow out from the bird with ease in and out, the page swaps in behind them, then they shrink away in the same order */
+.loader-squares { position: absolute; inset: 0; display: grid; pointer-events: none; overflow: hidden; }
+.loader-squares i { display: block; transform: scale(0); transition: transform .35s cubic-bezier(.65, 0, .35, 1) var(--d); }
+.loader-squares.in i { transform: scale(1.04); }
+.loader-squares.out i { transform: scale(0); }
+html.is-loading .loader.swapped { background: transparent; }
+.loader.swapped .loader-stage { visibility: hidden; }
 .loader-skip { margin-top: 28px; font-size: 12px; color: var(--muted); opacity: .7; }
 
 /* Scroll reveals: only with JS, never with reduced motion */
