@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-21",
+  "items": [
+    {
+      "project": "Vicis Works",
+      "status": "Finishing",
+      "why": "Shift handovers get lost between teams. This keeps every handover in one place inside Jira.",
+      "next": "Final checks and write-up this week",
+      "updated": "2026-12-21"
+    },
+    {
+      "project": "open-point",
+      "status": "Building",
+      "why": "I am learning chess openings and wanted a trainer made for my level, not for experts.",
+      "next": "Add more openings to practise",
+      "updated": "2026-12-14"
+    },
+    {
+      "project": "This site",
+      "status": "Designing",
+      "why": "I want one place that shows what I make and how I think.",
+      "next": "Pick a design and fill in project pages",
+      "updated": "2026-12-21"
+    }
+  ]
+}

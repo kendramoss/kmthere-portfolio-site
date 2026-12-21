@@ -8,135 +8,113 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="logo" href="#top" aria-label="Home">km<span>there</span></a>
-      <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <!-- Intro -->
+  <section class="hero blue" id="top">
+    <header class="pad bar">
+      <a class="mark" href="#top" aria-label="Home">KMT</a>
+      <span>Local time <span class="clock">--:--</span></span>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Main" hidden>
+      <a href="#work"><sup>01</sup>Work</a>
+      <a href="#now"><sup>02</sup>Now</a>
+      <a href="#about"><sup>03</sup>About</a>
+      <a href="#life"><sup>04</sup>Lifestyle</a>
+      <a href="#contact"><sup>05</sup>Contact</a>
+    </nav>
+
+    <div class="hero-main pad" id="main">
+      <h1>Kendra<br>Moss</h1>
+      <div class="hero-row">
+        <div><span class="label">(Role)</span>Designer and developer</div>
+        <p><span class="label">(Introduction)</span>I design and build tools that people actually use, from first sketch to live site.</p>
+        <span class="chip"><i></i>Available January 2027</span>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <!-- Intro -->
-    <section class="hero wrap" id="top">
-      <p class="eyebrow">Designer and builder</p>
-      <h1>I design and build tools that people <em>actually use</em>.</h1>
-      <p class="lead">
-        Replace this line with one or two sentences about you: what you make,
-        who it is for, and where you are based.
-      </p>
-      <div class="hero-links">
-        <a class="btn" href="#work">See my work</a>
-        <a class="btn btn-quiet" href="#contact">Get in touch</a>
-      </div>
-    </section>
+  <div class="band green" aria-hidden="true">
+    <span>Product design</span><span>✦</span><span>Frontend</span><span>✦</span><span>UX writing</span><span>✦</span><span>Prototypes</span>
+  </div>
 
-    <!-- Work: copy one <article> per project -->
-    <section class="wrap section" id="work">
-      <div class="section-head">
-        <h2>Selected work</h2>
-        <p>A few recent projects.</p>
-      </div>
+  <!-- Work: copy one <a class="card"> per project -->
+  <section class="work pad" id="work">
+    <div class="sec-head">
+      <h2>Selected<br>work</h2>
+      <span class="label">(04 projects)</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="#">
+        <div class="media" style="--bg:#1f4fff;--fg:#fff">UndeLabs</div>
+        <div class="cap"><strong>UndeLabs</strong><span>Manufacturing · 2026</span></div>
+      </a>
+      <a class="card" href="#">
+        <div class="media" style="--bg:#19c37d;--fg:#0b1220">Vicis</div>
+        <div class="cap"><strong>Vicis Works</strong><span>Shift handovers · 2026</span></div>
+      </a>
+      <a class="card" href="#">
+        <div class="media" style="--bg:#dfe7ff;--fg:#1f4fff">EvidenceTune</div>
+        <div class="cap"><strong>EvidenceTune</strong><span>Machine learning · 2026</span></div>
+      </a>
+      <a class="card" href="#">
+        <div class="media" style="--bg:#dbf6e9;--fg:#0c6b43">open-point</div>
+        <div class="cap"><strong>open-point</strong><span>Chess trainer · 2026</span></div>
+      </a>
+    </div>
+  </section>
 
-      <div class="grid">
-        <article class="card">
-          <div class="card-media" style="--tint: #e3eeff"><span>Project image</span></div>
-          <div class="card-body">
-            <p class="meta">2026 · Hackathon</p>
-            <h3>Project one</h3>
-            <p>One or two lines on the problem and what you made for it.</p>
-            <ul class="tags"><li>Design</li><li>Frontend</li></ul>
-            <a class="more" href="#">Read more</a>
-          </div>
-        </article>
+  <!-- Now: edit now.json to update this section -->
+  <section class="now blue pad" id="now">
+    <div class="sec-head">
+      <h2>Right<br>now</h2>
+      <span class="label">(What I am working on, and why) · <span data-now-updated>Loading</span></span>
+    </div>
+    <div data-now></div>
+  </section>
 
-        <article class="card">
-          <div class="card-media" style="--tint: #dff6ec"><span>Project image</span></div>
-          <div class="card-body">
-            <p class="meta">2026 · Side project</p>
-            <h3>Project two</h3>
-            <p>One or two lines on the problem and what you made for it.</p>
-            <ul class="tags"><li>Product</li><li>TypeScript</li></ul>
-            <a class="more" href="#">Read more</a>
-          </div>
-        </article>
+  <!-- About -->
+  <section class="about green pad" id="about">
+    <span class="label">(About)</span>
+    <p class="big">I make complex work feel <mark>simple</mark>, with clear screens and plain words.</p>
+    <div class="svc">
+      <div><span class="label">(1/4)</span><h3>Product design</h3><p>From the first sketch to screens ready to build.</p></div>
+      <div><span class="label">(2/4)</span><h3>Frontend</h3><p>Fast, accessible pages in HTML, CSS and TypeScript.</p></div>
+      <div><span class="label">(3/4)</span><h3>UX writing</h3><p>Plain words anyone can read the first time.</p></div>
+      <div><span class="label">(4/4)</span><h3>Prototypes</h3><p>Working mocks to test an idea early.</p></div>
+    </div>
+  </section>
 
-        <article class="card">
-          <div class="card-media" style="--tint: #dcf1f4"><span>Project image</span></div>
-          <div class="card-body">
-            <p class="meta">2025 · Work</p>
-            <h3>Project three</h3>
-            <p>One or two lines on the problem and what you made for it.</p>
-            <ul class="tags"><li>UX research</li><li>Prototyping</li></ul>
-            <a class="more" href="#">Read more</a>
-          </div>
-        </article>
+  <!-- Lifestyle: put photos in assets/ and swap each .ph text for an <img> -->
+  <section class="life pad" id="life">
+    <div class="sec-head">
+      <h2>Off<br>screen</h2>
+      <span class="label">(Lifestyle)</span>
+    </div>
+    <div class="tiles">
+      <figure><div class="ph" style="--bg:#1f4fff;--fg:#fff">Chess photo</div><figcaption><strong>Chess</strong><span>Learning openings at my own pace</span></figcaption></figure>
+      <figure><div class="ph" style="--bg:#19c37d;--fg:#0b1220">Hobby photo</div><figcaption><strong>[YOUR HOBBY]</strong><span>One line about it</span></figcaption></figure>
+      <figure><div class="ph" style="--bg:#dfe7ff;--fg:#1f4fff">Place photo</div><figcaption><strong>[A PLACE YOU LOVE]</strong><span>Why you go there</span></figcaption></figure>
+      <figure><div class="ph" style="--bg:#dbf6e9;--fg:#0c6b43">Book or desk photo</div><figcaption><strong>[A BOOK YOU LIKE]</strong><span>Why you would recommend it</span></figcaption></figure>
+    </div>
+  </section>
 
-        <article class="card">
-          <div class="card-media" style="--tint: #e6effb"><span>Project image</span></div>
-          <div class="card-body">
-            <p class="meta">2025 · Open source</p>
-            <h3>Project four</h3>
-            <p>One or two lines on the problem and what you made for it.</p>
-            <ul class="tags"><li>Tools</li><li>CLI</li></ul>
-            <a class="more" href="#">Read more</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="wrap section about" id="about">
-      <div class="section-head">
-        <h2>About</h2>
-      </div>
-      <div class="about-body">
-        <div>
-          <p>
-            A short paragraph about how you work and what you care about.
-            Keep it plain and personal.
-          </p>
-          <p>
-            A second paragraph about your background, or what you are
-            looking for next.
-          </p>
-        </div>
-        <dl class="facts">
-          <div><dt>Focus</dt><dd>Product design, frontend</dd></div>
-          <div><dt>Tools</dt><dd>Figma, TypeScript, HTML/CSS</dd></div>
-          <div><dt>Based in</dt><dd>Your city</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="wrap section contact" id="contact">
-      <h2>Say hello</h2>
-      <p>Open to new projects and conversations.</p>
-      <ul class="contact-links">
-        <li><a href="mailto:you@example.com">Email</a></li>
-        <li><a href="https://github.com/kendramoss">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>© <span id="year">2026</span> Kendra MTing</p>
-      <a href="#top">Back to top</a>
+  <!-- Contact -->
+  <footer class="contact blue pad" id="contact">
+    <span class="label">(Get in touch)</span>
+    <a class="hello" href="mailto:you@example.com">Say hello</a>
+    <div class="foot">
+      <span>© <span id="year">2026</span> Kendra MTing</span>
+      <span><a href="https://github.com/kendramoss">GitHub</a> · <a href="https://www.linkedin.com/">LinkedIn</a> · <a href="mailto:you@example.com">Email</a></span>
     </div>
   </footer>
 
-  <script src="main.js?v=3"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>
