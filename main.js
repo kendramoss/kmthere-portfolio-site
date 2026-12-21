@@ -99,6 +99,7 @@ document.addEventListener("keydown", (e) => {
     timers.forEach(clearTimeout);
     root.classList.remove('is-loading');
     loader.remove();
+    document.dispatchEvent(new Event('intro'));
     try { sessionStorage.setItem('danced', '1'); } catch (e) {}
   };
   const leave = () => {
@@ -112,4 +113,52 @@ document.addEventListener("keydown", (e) => {
   // Click or any key skips it
   loader.addEventListener('click', () => { timers.forEach(clearTimeout); leave(); });
   addEventListener('keydown', function skip() { removeEventListener('keydown', skip); if (loader.isConnected) { timers.forEach(clearTimeout); leave(); } });
+})();
+
+// First screen: heading rises, "complicated" settles, the scribble under "easy to use" uncoils
+(function () {
+  const hero = document.querySelector('.hero');
+  const path = document.querySelector('.squig path');
+  if (!hero || !path) return;
+  hero.querySelectorAll('.cx .ch').forEach((c, i) => c.style.setProperty('--k', i));
+  hero.querySelectorAll('.hero-services li').forEach((c, i) => c.style.setProperty('--k', i));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 60;
+  // A curly scribble (loops) and a straight line with the same number of points
+  const curl = (t, a) => [t * 100 + a * 7 * Math.sin(t * 38), 6 + a * 5 * Math.cos(t * 38)];
+  const draw = (a) => {
+    let d = '';
+    for (let i = 0; i <= N; i++) { const [x, y] = curl(i / N, a); d += (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2); }
+    path.setAttribute('d', d);
+  };
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  let raf;
+  const tween = (from, to, ms, delay) => {
+    cancelAnimationFrame(raf);
+    const start = performance.now() + (delay || 0);
+    const step = () => {
+      const t = Math.min(1, Math.max(0, (performance.now() - start) / ms));
+      draw(from + (to - from) * ease(t));
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  const play = () => {
+    hero.classList.add('intro');
+    if (still) return draw(0);
+    draw(1);
+    tween(1, 0, 1100, 1000);
+  };
+  if (still) { draw(0); hero.classList.add('intro'); return; }
+  draw(1);
+  let played = false;
+  const once = () => { if (!played) { played = true; play(); } };
+  if (document.documentElement.classList.contains('is-loading')) {
+    document.addEventListener('intro', once, { once: true });
+    setTimeout(once, 6100); // the loader's own safety timeout is 6 s
+  }
+  else requestAnimationFrame(once);
+  // Hover: curl up and straighten again
+  const em = hero.querySelector('h1 em');
+  em.addEventListener('mouseenter', () => { tween(0, 1, 350); setTimeout(() => tween(1, 0, 900), 380); });
 })();
