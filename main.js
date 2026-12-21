@@ -9,18 +9,21 @@ const tick = () => {
 tick();
 setInterval(tick, 10000);
 
-// Menu
-const btn = document.querySelector(".menu-btn");
-const menu = document.getElementById("menu");
-const setMenu = (open) => {
-  btn.setAttribute("aria-expanded", String(open));
-  btn.textContent = open ? "Close" : "Menu";
-  menu.hidden = !open;
-};
-btn.addEventListener("click", () => setMenu(menu.hidden));
-menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
-document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setMenu(false); });
+// Side panel: mark the link for the section in view
+const links = [...document.querySelectorAll(".side-nav a")];
+const spy = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+    }
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+links.forEach((a) => {
+  const target = document.querySelector(a.getAttribute("href"));
+  if (target) spy.observe(target);
+});
 
 // Now section: reads now.json
 (async () => {

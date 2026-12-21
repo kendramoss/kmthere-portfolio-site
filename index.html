@@ -9,34 +9,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Intro -->
-  <section class="hero blue" id="top">
-    <header class="pad bar">
-      <a class="mark" href="#top" aria-label="Home">KMT</a>
-      <span>Local time <span class="clock">--:--</span></span>
-      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-    </header>
-
-    <nav class="menu" id="menu" aria-label="Main" hidden>
-      <a href="#work"><sup>01</sup>Work</a>
-      <a href="#now"><sup>02</sup>Now</a>
-      <a href="#about"><sup>03</sup>About</a>
-      <a href="#life"><sup>04</sup>Lifestyle</a>
-      <a href="#contact"><sup>05</sup>Contact</a>
+<div class="layout">
+  <!-- Side panel -->
+  <aside class="side">
+    <div class="side-top">
+      <a class="side-name" href="#top">Kendra<br>Moss<span>.</span></a>
+      <p class="side-role">Designer and developer</p>
+    </div>
+    <nav class="side-nav" aria-label="Main">
+      <a href="#top"><sup>01</sup>Home</a>
+      <a href="#work"><sup>02</sup>Work</a>
+      <a href="#now"><sup>03</sup>Now</a>
+      <a href="#about"><sup>04</sup>About</a>
+      <a href="#life"><sup>05</sup>Lifestyle</a>
+      <a href="#contact"><sup>06</sup>Contact</a>
     </nav>
+    <div class="side-meta">
+      <div><span class="label">(Local time)</span><span class="clock">--:--</span></div>
+      <div><span class="label">(Status)</span><span class="avail"><i></i>Available Jan 2027</span></div>
+    </div>
+  </aside>
 
-    <div class="hero-main pad" id="main">
-      <h1>Kendra<br>Moss</h1>
-      <div class="hero-row">
-        <div><span class="label">(Role)</span>Designer and developer</div>
-        <p><span class="label">(Introduction)</span>I design and build tools that people actually use, from first sketch to live site.</p>
-        <span class="chip"><i></i>Available January 2027</span>
-      </div>
+  <main class="content" id="main">
+  <!-- Intro -->
+  <section class="hero blue pad" id="top">
+    <span class="label">(Introduction)</span>
+    <h1>I design and build tools that people <em>actually use</em>.</h1>
+    <div class="hero-row">
+      <p>From first sketch to live site: clear screens, plain words and small details that make work easier.</p>
     </div>
   </section>
 
@@ -114,7 +119,9 @@
       <span><a href="https://github.com/kendramoss">GitHub</a> · <a href="https://www.linkedin.com/">LinkedIn</a> · <a href="mailto:you@example.com">Email</a></span>
     </div>
   </footer>
+  </main>
+</div>
 
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>

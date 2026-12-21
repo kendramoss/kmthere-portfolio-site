@@ -13,8 +13,8 @@ Then open http://localhost:8000.
 ## Files
 
 - `index.html` – all page content. Each project is one `<a class="card">`; copy one to add a project.
-- `styles.css` – colours, fonts and sizes are at the top in `:root`. Dark mode follows the system setting.
-- `main.js` – live clock, menu, footer year, and the Now section.
+- `styles.css` – colours and fonts are at the top in `:root`.
+- `main.js` – live clock, side panel highlight, footer year, and the Now section.
 - `now.json` – the Now section: what you are working on and why. Edit this file and push; the page updates itself, including the "updated 3 days ago" times.
 - `assets/` – images and the favicon. Put project images here and replace the text inside `.media` (projects) or `.ph` (Lifestyle) with an `<img>`.
 
