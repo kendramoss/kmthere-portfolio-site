@@ -25,6 +25,20 @@ links.forEach((a) => {
   if (target) spy.observe(target);
 });
 
+// Phone menu button
+const side = document.querySelector(".side");
+const toggle = document.querySelector(".side-toggle");
+const setMenu = (open) => {
+  side.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
+toggle.addEventListener("click", () => setMenu(!side.classList.contains("open")));
+links.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && side.classList.contains("open")) { setMenu(false); toggle.focus(); }
+});
+
 // Now section: reads now.json
 (async () => {
   const box = document.querySelector("[data-now]");
