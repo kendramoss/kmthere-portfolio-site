@@ -1,9 +1,16 @@
+// Scroll reveals: add .in once an element is on screen
+const revealer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } });
+}, { threshold: 0.2 }) : null;
+function reveal(els) { els.forEach((el) => (revealer ? revealer.observe(el) : el.classList.add("in"))); }
+reveal(document.querySelectorAll("[data-reveal]"));
+
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Live local clock
 const tick = () => {
-  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Singapore" });
   document.querySelectorAll(".clock").forEach((el) => (el.textContent = t));
 };
 tick();
@@ -64,7 +71,8 @@ document.addEventListener("keydown", (e) => {
     stamp.textContent = "Updated " + ago(data.updated);
     data.items.forEach((it, i) => {
       const row = el("article", "now-item");
-      row.append(el("span", "now-n", `(${i + 1}/${data.items.length})`));
+      row.dataset.reveal = "";
+      row.style.setProperty("--d", i * 0.12 + "s");
       const main = el("div");
       const top = el("div", "now-top");
       top.append(el("h3", null, it.project), el("span", "now-status s-" + it.status.toLowerCase(), it.status));
@@ -72,6 +80,7 @@ document.addEventListener("keydown", (e) => {
       row.append(main, el("span", "now-when", ago(it.updated)));
       box.append(row);
     });
+    reveal(box.querySelectorAll("[data-reveal]"));
   } catch {
     stamp.textContent = "";
     box.append(el("p", null, "Updates could not load."));
@@ -96,10 +105,10 @@ document.addEventListener("keydown", (e) => {
     loader.classList.add('cover', 'leave');
     timers.push(setTimeout(done, 650));
   };
-  timers.push(setTimeout(() => loader.classList.add('tada'), 2000));
-  timers.push(setTimeout(() => loader.classList.add('cover'), 2700));
-  timers.push(setTimeout(() => loader.classList.add('leave'), 3200));
-  timers.push(setTimeout(done, 3850));
+  timers.push(setTimeout(() => loader.classList.add('tada'), 1600));
+  timers.push(setTimeout(() => loader.classList.add('cover'), 2250));
+  timers.push(setTimeout(() => loader.classList.add('leave'), 2750));
+  timers.push(setTimeout(done, 3400));
   // Click or any key skips it
   loader.addEventListener('click', () => { timers.forEach(clearTimeout); leave(); });
   addEventListener('keydown', function skip() { removeEventListener('keydown', skip); if (loader.isConnected) { timers.forEach(clearTimeout); leave(); } });

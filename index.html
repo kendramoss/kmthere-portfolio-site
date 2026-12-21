@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=18">
+  <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -26,6 +26,7 @@
       </svg>
       <span class="loader-shadow"></span>
       <span class="loader-label"><span class="ll-1">(Loading)</span><span class="ll-2">(Landing)</span></span>
+      <span class="loader-skip">Click or tap to skip</span>
     </div>
     <div class="loader-curtain"></div>
   </div>
@@ -35,7 +36,7 @@
   <!-- Side panel -->
   <aside class="side">
     <div class="side-top">
-      <svg class="side-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M42 64 L42 12 A52 52 0 0 1 94 64 Z" fill="#19c37d"/><circle cx="40" cy="66" r="24" fill="#1f4fff"/><circle cx="20" cy="50" r="12" fill="#1f4fff"/><polygon points="10,45 0,50 10,55" fill="#19c37d"/><circle cx="17" cy="47" r="2.5" fill="#ffffff"/></svg>
+      <svg class="side-mark" viewBox="0 0 100 100" aria-hidden="true"><g class="wing"><path d="M42 64 L42 12 A52 52 0 0 1 94 64 Z" fill="#19c37d"/></g><circle cx="40" cy="66" r="24" fill="#1f4fff"/><circle cx="20" cy="50" r="12" fill="#1f4fff"/><polygon points="10,45 0,50 10,55" fill="#19c37d"/><circle cx="17" cy="47" r="2.5" fill="#ffffff"/></svg>
       <a class="side-name" href="#top">Kendra <br>Moss<span>.</span></a>
       <p class="side-role">Designer and developer</p>
     </div>
@@ -50,7 +51,7 @@
       <a href="#contact"><sup>06</sup>Contact</a>
     </nav>
     <div class="side-meta">
-      <div><span class="label">(Local time)</span><span class="clock">--:--</span></div>
+      <div><span class="label">(Singapore time)</span><span class="clock">--:--</span></div>
       <div><span class="label">(Status)</span><span class="avail"><i></i>Available Jan 2027</span></div>
     </div>
     </div>
@@ -62,9 +63,10 @@
     <h1>I make complicated things <em>easy to use</em></h1>
     <div class="hero-row">
       <p>From first sketch to live site: clear screens, plain words and small details that make work easier.</p>
+      <div class="hero-cta"><a class="btn" href="#work">See my work</a><a class="btn-ghost" href="mailto:kendra.ting@gmail.com">Email me</a></div>
     </div>
     <ul class="hero-services">
-      <li>Product design</li><li>Frontend</li><li>UX writing</li><li>Prototypes</li>
+      <li><a href="#about">Product design</a></li><li><a href="#about">Frontend</a></li><li><a href="#about">UX writing</a></li><li><a href="#about">Prototypes</a></li>
     </ul>
   </section>
 
@@ -74,42 +76,58 @@
       <h2>Selected<br>work</h2>
     </div>
     <div class="grid">
-      <a class="card" href="https://github.com/kendramoss/wassup-hackathon-2026">
+      <a class="card" data-reveal href="https://github.com/kendramoss/wassup-hackathon-2026">
         <div class="media" style="--bg:#1f4fff;--fg:#fff"><img src="assets/work/undelabs.jpg?v=2" alt="UndeLabs drawing: a heat gun taken apart, each part labelled with the country it is made in" loading="lazy" width="1200" height="900"></div>
         <div class="cap"><strong>UndeLabs <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Manufacturing · 2026</span></div>
+        <p class="what">Shows the US country of origin Customs would likely give a product, and which factory moves would change it.</p>
+        <p class="result"><b>90.2%</b> correct on 377 US Customs rulings it had not seen</p>
+        <p class="note">Opens the code on GitHub. The live demo is offline.</p>
       </a>
-      <a class="card" href="https://kendramoss.github.io/vicis-works/">
+      <a class="card" data-reveal href="https://kendramoss.github.io/vicis-works/">
         <div class="media" style="--bg:#19c37d;--fg:#0b1220"><img src="assets/work/vicis-works.jpg?v=3" alt="Vicis Works cover: three cartoon factory workers in hard hats beside the Vicis Works logo" loading="lazy" width="1200" height="900"></div>
         <div class="cap"><strong>Vicis Works <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Shift handovers · 2026</span></div>
+        <p class="what">Factory shift handovers built from Jira. The next supervisor reads and signs what matters before taking over.</p>
+        <p class="result">AI agents can draft a handover. <b>Only a person can sign it.</b></p>
       </a>
-      <a class="card" href="https://kendramoss.github.io/exsi-lexsi-hackathon/demo/?run=final-fresh">
+      <a class="card" data-reveal href="https://kendramoss.github.io/exsi-lexsi-hackathon/demo/?run=final-fresh">
         <div class="media" style="--bg:#dfe7ff;--fg:#1f4fff"><img src="assets/work/evidencetune.jpg?v=3" alt="EvidenceTune: See the work, with links to the model, the test cases and the training code" loading="lazy" width="1200" height="900"></div>
         <div class="cap"><strong>EvidenceTune <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Machine learning · 2026</span></div>
+        <p class="what">AI models give in when you argue. EvidenceTune trains one to change its answer only for real evidence.</p>
+        <p class="result">Asks for the source <b>2.6×</b> as often as plain training</p>
       </a>
-      <a class="card" href="https://kendramoss.github.io/open-point/">
-        <div class="media" style="--bg:#dbf6e9;--fg:#0c6b43"><img src="assets/work/open-point.jpg" alt="open-point: a chess board next to the Italian Game and Black opening lessons" loading="lazy" width="1200" height="900"></div>
+      <a class="card" data-reveal href="https://kendramoss.github.io/open-point/">
+        <div class="media" style="--bg:#dbf6e9;--fg:#0c6b43"><img src="assets/work/open-point.jpg?v=2" alt="open-point lesson: an arrow shows the move e4, with the note: take the centre and open lines for your queen and bishop" loading="lazy" width="1200" height="900"></div>
         <div class="cap"><strong>open-point <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m43.5 20 -5.6284 -5.62848 -15.75 15.75008 -4.2427 -4.2426 15.7501 -15.7501L28 4.5l2 -2h15.5V18l-2 2ZM21 7.99854H1.998536V46.0014H40.0014V27h-6v13.0014H7.99854V13.99854H21v-6Z" clip-rule="evenodd" stroke-width="2"></path></g></svg></strong><span>Chess trainer · 2026</span></div>
+        <p class="what">A chess opening trainer made for beginners, not experts.</p>
+        <p class="result">Learn, review and track openings, <b>synced across devices</b></p>
       </a>
     </div>
   </section>
 
   <!-- Now: edit now.json to update this section -->
   <section class="now blue pad" id="now">
+    <div class="now-wrap">
     <div class="sec-head">
       <h2>Right<br>now</h2>
       <span class="label" data-now-updated></span>
     </div>
     <div data-now></div>
+    </div>
   </section>
 
   <!-- About -->
   <section class="about green pad" id="about">
-    <p class="big">I make complex work feel <mark>simple</mark>, with clear screens and plain words.</p>
-    <div class="svc">
-      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M47.3762 19.54924 28.452 0.625l-4.9998 9.99972 13.9244 13.92428 9.9996 -4.99976ZM34.8746 27.704l-14.5768 -14.57674 -16.13178 5.37726L1.09668 44.0762l14.075 -14.075 -2.58578 -2.5858 2.82842 -2.8284 8.00008 8 -2.8284 2.8284 -2.58588 -2.5858 -14.07492 14.0748 25.5722 -3.0686 5.3772 -16.1318Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span class="label">(1/4)</span><h3>Product design</h3><p>From the first sketch to screens ready to build.</p></div>
-      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M36.8286 44 17 24.1714l-9 9V44h28.8286ZM28 28c0 -2.2092 1.7908 -4 4 -4s4 1.7908 4 4 -1.7908 4 -4 4 -4 -1.7908 -4 -4ZM20 6H9.9998v4H20V6Zm7.9998 0H38v4h-10.0002V6ZM44 0H4v16h40V0Zm0 20H4v28h40V20Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span class="label">(2/4)</span><h3>Frontend</h3><p>Fast, accessible pages in HTML, CSS and TypeScript.</p></div>
-      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M25.272 3.8995C27.7688 1.402696 31.1552 0 34.6862 0 42.0392 0 48 5.96076 48 13.3137 48 16.51242 46.8488 19.59246 44.776 22h-10.2902l5.7574 -5.75742 -2.8228 -2.82266L10.83214 40h-0.00372l-8.00024 8.0002 -2.828420326 -2.8284L8 37.1716v-16l17.272 -17.2721ZM30.4858 26h10.3426l-14 14H16.48572l14.00008 -14Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span class="label">(3/4)</span><h3>UX writing</h3><p>Plain words anyone can read the first time.</p></div>
-      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M11.82554 1.517698 13.7732 8.78648l3.8637 -1.03528L15.68924 0.482422 11.82554 1.517698ZM8.78648 13.77344 1.517698 11.82578 0.482422 15.68948l7.268778 1.94766 1.03528 -3.8637Zm-0.79236 10.73736L2.673 29.8318l2.82844 2.8284 5.3211 -5.321 -2.82842 -2.8284Zm16.51668 -16.51716 5.3212 -5.32112 2.8284 2.82842 -5.3212 5.32112 -2.8284 -2.82842ZM21.6332 46.215 14.60986 14.60998 46.215 21.6334l-7.4072 7.407 9.0206 9.0206 -9.7676 9.7674 -9.0204 -9.0204 -7.4072 7.407Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span class="label">(4/4)</span><h3>Prototypes</h3><p>Working mocks to test an idea early.</p></div>
+    <!-- Photo and story: fill these in, then remove the hidden attribute -->
+    <div class="about-me" hidden>
+      <img src="" alt="">
+      <p></p>
+    </div>
+    <h2 class="about-h">How I<br>work</h2>
+    <div class="svc" data-reveal>
+      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M47.3762 19.54924 28.452 0.625l-4.9998 9.99972 13.9244 13.92428 9.9996 -4.99976ZM34.8746 27.704l-14.5768 -14.57674 -16.13178 5.37726L1.09668 44.0762l14.075 -14.075 -2.58578 -2.5858 2.82842 -2.8284 8.00008 8 -2.8284 2.8284 -2.58588 -2.5858 -14.07492 14.0748 25.5722 -3.0686 5.3772 -16.1318Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><h3>Product design</h3><p>From the first sketch to screens ready to build.</p></div>
+      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M36.8286 44 17 24.1714l-9 9V44h28.8286ZM28 28c0 -2.2092 1.7908 -4 4 -4s4 1.7908 4 4 -1.7908 4 -4 4 -4 -1.7908 -4 -4ZM20 6H9.9998v4H20V6Zm7.9998 0H38v4h-10.0002V6ZM44 0H4v16h40V0Zm0 20H4v28h40V20Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><h3>Frontend</h3><p>Fast, accessible pages in HTML, CSS and TypeScript.</p></div>
+      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M25.272 3.8995C27.7688 1.402696 31.1552 0 34.6862 0 42.0392 0 48 5.96076 48 13.3137 48 16.51242 46.8488 19.59246 44.776 22h-10.2902l5.7574 -5.75742 -2.8228 -2.82266L10.83214 40h-0.00372l-8.00024 8.0002 -2.828420326 -2.8284L8 37.1716v-16l17.272 -17.2721ZM30.4858 26h10.3426l-14 14H16.48572l14.00008 -14Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><h3>UX writing</h3><p>Plain words anyone can read the first time.</p></div>
+      <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M11.82554 1.517698 13.7732 8.78648l3.8637 -1.03528L15.68924 0.482422 11.82554 1.517698ZM8.78648 13.77344 1.517698 11.82578 0.482422 15.68948l7.268778 1.94766 1.03528 -3.8637Zm-0.79236 10.73736L2.673 29.8318l2.82844 2.8284 5.3211 -5.321 -2.82842 -2.8284Zm16.51668 -16.51716 5.3212 -5.32112 2.8284 2.82842 -5.3212 5.32112 -2.8284 -2.82842ZM21.6332 46.215 14.60986 14.60998 46.215 21.6334l-7.4072 7.407 9.0206 9.0206 -9.7676 9.7674 -9.0204 -9.0204 -7.4072 7.407Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><h3>Prototypes</h3><p>Working mocks to test an idea early.</p></div>
     </div>
   </section>
 
@@ -128,15 +146,15 @@
 
   <!-- Contact -->
   <footer class="contact blue pad" id="contact">
-    <a class="hello" href="mailto:you@example.com">Say hello</a>
+    <a class="hello" href="mailto:kendra.ting@gmail.com"><span class="hello-text">Say hello<svg class="perch" viewBox="-6 -4 112 124" aria-hidden="true"><g class="p-legs"><rect x="32.5" y="84" width="3" height="20" rx="1.5" fill="#0b1220"/><rect x="45.5" y="84" width="3" height="20" rx="1.5" fill="#0b1220"/></g><g class="wing"><path d="M42 64 L42 12 A52 52 0 0 1 94 64 Z" fill="#19c37d"/></g><circle cx="40" cy="66" r="24" fill="#ffffff"/><circle cx="20" cy="50" r="12" fill="#ffffff"/><polygon points="10,45 0,50 10,55" fill="#19c37d"/><circle cx="17" cy="47" r="2.5" fill="#0b1220"/></svg></span><span class="hello-arrow" aria-hidden="true">→</span></a>
     <div class="foot">
       <span>© <span id="year">2026</span> Kendra Moss · Icons by <a href="https://www.streamlinehq.com">Streamline</a></span>
-      <span><a href="https://github.com/kendramoss">GitHub</a> · <a href="https://www.linkedin.com/">LinkedIn</a> · <a href="mailto:you@example.com"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M0 4h48v4.63112L24.0002 21.722 0 8.63092V4Zm0 9.18728V44h48V13.18746L24.0002 26.2782 0 13.18728Z" clip-rule="evenodd" stroke-width="2"></path></g></svg>Email</a></span>
+      <span><a href="https://github.com/kendramoss">GitHub</a> · <a href="https://www.linkedin.com/in/kendra-moss-ting/">LinkedIn</a> · <a href="mailto:kendra.ting@gmail.com"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M0 4h48v4.63112L24.0002 21.722 0 8.63092V4Zm0 9.18728V44h48V13.18746L24.0002 26.2782 0 13.18728Z" clip-rule="evenodd" stroke-width="2"></path></g></svg>Email</a></span>
     </div>
   </footer>
   </main>
 </div>
 
-  <script src="main.js?v=9"></script>
+  <script src="main.js?v=10"></script>
 </body>
 </html>

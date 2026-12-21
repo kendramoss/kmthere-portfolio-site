@@ -79,6 +79,14 @@ h1, h2, h3, p { margin: 0; }
 .hero h1 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: .08em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
 .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px; margin-top: 40px; font-size: 17px; }
 .hero-row p { max-width: 42ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn, .btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease); }
+.btn { background: var(--white); color: var(--blue); }
+.btn:hover { background: var(--green); color: var(--ink); }
+.btn-ghost { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .6); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--white); background: rgb(255 255 255 / .08); }
+.btn:active, .btn-ghost:active { transform: scale(.98); }
+.hero-services a:hover { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; }
 .hero h1 { margin-top: auto; }
 .hero-services {
   list-style: none; margin: auto 0 0; padding: 20px 0 0; border-top: 1px solid rgb(255 255 255 / .35);
@@ -139,9 +147,20 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 
 /* Work */
 .work { padding-block: clamp(80px, 10vw, 140px) clamp(60px, 6vw, 90px); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 56px 24px; }
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  .card:nth-child(1), .card:nth-child(4) { grid-column: span 7; }
+  .card:nth-child(2), .card:nth-child(3) { grid-column: span 5; }
+  .card:nth-child(2) { margin-top: 96px; }
+}
+.card { display: block; }
+.what { margin-top: 8px; max-width: 52ch; color: var(--muted); font-size: 15px; }
+.result { margin-top: 10px; display: inline-block; padding: 6px 12px; border-radius: 14px; line-height: 1.4; background: #eef3ff; color: var(--blue); font-size: 14px; }
+.result b { font-weight: 700; }
+.note { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .media {
-  aspect-ratio: 4 / 3; border-radius: 6px; display: grid; place-items: center;
+  position: relative; aspect-ratio: 4 / 3; border-radius: 6px; display: grid; place-items: center;
   background: var(--bg); color: var(--fg); overflow: hidden;
   font-family: var(--display); font-weight: 700; font-size: clamp(32px, 4vw, 56px); letter-spacing: -.04em;
   transition: transform .2s var(--ease);
@@ -154,8 +173,14 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 
 /* Now */
 .now { padding-block: clamp(80px, 9vw, 120px); }
-.now-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) 120px; gap: 24px; padding-block: 28px; border-bottom: 1px solid rgb(255 255 255 / .35); }
-.now-n, .now-when { font-size: 13px; }
+@media (min-width: 1100px) {
+  .now-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: start; }
+  .now-wrap .sec-head { position: sticky; top: 48px; flex-direction: column; align-items: flex-start; margin: 0; }
+  .now-item:first-child { padding-top: 0; }
+}
+.now-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 24px; padding-block: 28px; }
+.now-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgb(255 255 255 / .35); transform-origin: left; }
+.now-when { font-size: 13px; }
 .now-when { text-align: right; }
 .now-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .now-top h3 { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -.03em; }
@@ -167,9 +192,14 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 
 /* About */
 .about { padding-block: clamp(80px, 9vw, 120px); }
+.about-h { margin-bottom: 48px; }
+.about-me:not([hidden]) { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 72px; }
+.about-me img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.about-me p { max-width: 36ch; font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.03em; }
 .about .big { margin: 0 0 72px; max-width: 22ch; font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -.045em; }
 .about mark { background: var(--ink); color: var(--green); padding: 0 .15em; border-radius: .12em; }
-.svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--ink); }
+.svc { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.svc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform-origin: left; }
 .svc div { padding: 20px 20px 0 0; }
 .svc h3 { margin: 6px 0; font-family: var(--display); font-size: 22px; letter-spacing: -.02em; }
 .svc p { font-size: 15px; }
@@ -222,7 +252,7 @@ html.is-loading .loader {
 .lb-legR { transform-origin: 47px 84px; }
 .lb-wing { transform-origin: 42px 64px; }
 .lb-head { transform-origin: 26px 58px; }
-.loader [class^="lb-"] { animation-duration: 2s; animation-timing-function: cubic-bezier(.45,0,.3,1); animation-fill-mode: both; }
+.loader [class^="lb-"] { animation-duration: 1.6s; animation-timing-function: cubic-bezier(.45,0,.3,1); animation-fill-mode: both; }
 
 /* Tap dance */
 .d-tap .lb-body { animation-name: tap-body; }
@@ -324,3 +354,30 @@ html.is-loading .loader {
 @keyframes tada-legL { 0% { transform: none; } 100% { transform: rotate(-10deg); } }
 @keyframes tada-legR { 0% { transform: none; } 100% { transform: rotate(14deg); } }
 @keyframes tada-head { 0% { transform: none; } 100% { transform: rotate(-8deg); } }
+
+/* Hello: springy arrow and a perched bird */
+.hello { display: inline-flex; align-items: baseline; gap: .18em; }
+.hello-text { position: relative; }
+.perch { position: absolute; right: .02em; bottom: .62em; width: .42em; height: .46em; overflow: visible; }
+.hello-arrow { display: inline-block; font-weight: 600; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+.hello:hover .hello-arrow { transform: translateX(.12em); }
+.wing { transform-origin: 42px 64px; }
+@keyframes flap-once { 0%, 100% { transform: none; } 20% { transform: rotate(-28deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-18deg); } 80% { transform: rotate(0); } }
+@keyframes hop-once { 0%, 100% { transform: none; } 40% { transform: translateY(-5px); } }
+.side-top:hover .side-mark .wing, .hello:hover .perch .wing { animation: flap-once .8s var(--ease); }
+.side-top:hover .side-mark, .hello:hover .perch { animation: hop-once .8s var(--ease); }
+
+/* Loader skip hint */
+.loader-skip { margin-top: 28px; font-size: 12px; color: var(--muted); opacity: .7; }
+
+/* Scroll reveals: only with JS, never with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .card[data-reveal] .media::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform-origin: right; transition: transform 1s cubic-bezier(.65, 0, .35, 1); }
+  html.js .card[data-reveal].in .media::after { transform: scaleX(0); }
+  html.js .card[data-reveal] .cap, html.js .card[data-reveal] .what, html.js .card[data-reveal] .result, html.js .card[data-reveal] .note { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease) .5s, transform .6s var(--ease) .5s; }
+  html.js .card[data-reveal].in .cap, html.js .card[data-reveal].in .what, html.js .card[data-reveal].in .result, html.js .card[data-reveal].in .note { opacity: 1; transform: none; }
+  html.js .now-item[data-reveal]::after, html.js .svc[data-reveal]::before { transform: scaleX(0); transition: transform 1s var(--ease) var(--d, 0s); }
+  html.js .now-item[data-reveal].in::after, html.js .svc[data-reveal].in::before { transform: none; }
+  html.js .now-item[data-reveal] > * { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease) calc(var(--d, 0s) + .2s), transform .6s var(--ease) calc(var(--d, 0s) + .2s); }
+  html.js .now-item[data-reveal].in > * { opacity: 1; transform: none; }
+}
