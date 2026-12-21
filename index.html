@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script>try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -59,22 +59,19 @@
   <main class="content" id="main">
   <!-- Intro -->
   <section class="hero blue pad" id="top">
-    <span class="label">(Introduction)</span>
     <h1>I make complicated things <em>easy to use</em></h1>
     <div class="hero-row">
       <p>From first sketch to live site: clear screens, plain words and small details that make work easier.</p>
     </div>
+    <ul class="hero-services">
+      <li>Product design</li><li>Frontend</li><li>UX writing</li><li>Prototypes</li>
+    </ul>
   </section>
-
-  <div class="band green" aria-hidden="true">
-    <span>Product design</span><span>Frontend</span><span>UX writing</span><span>Prototypes</span>
-  </div>
 
   <!-- Work: copy one <a class="card"> per project; thumbnails are 1200x900 in assets/work -->
   <section class="work pad" id="work">
     <div class="sec-head">
       <h2>Selected<br>work</h2>
-      <span class="label">(04 projects)</span>
     </div>
     <div class="grid">
       <a class="card" href="https://github.com/kendramoss/wassup-hackathon-2026">
@@ -100,14 +97,13 @@
   <section class="now blue pad" id="now">
     <div class="sec-head">
       <h2>Right<br>now</h2>
-      <span class="label">(What I am working on, and why) · <span data-now-updated>Loading</span></span>
+      <span class="label" data-now-updated></span>
     </div>
     <div data-now></div>
   </section>
 
   <!-- About -->
   <section class="about green pad" id="about">
-    <span class="label">(About)</span>
     <p class="big">I make complex work feel <mark>simple</mark>, with clear screens and plain words.</p>
     <div class="svc">
       <div><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M47.3762 19.54924 28.452 0.625l-4.9998 9.99972 13.9244 13.92428 9.9996 -4.99976ZM34.8746 27.704l-14.5768 -14.57674 -16.13178 5.37726L1.09668 44.0762l14.075 -14.075 -2.58578 -2.5858 2.82842 -2.8284 8.00008 8 -2.8284 2.8284 -2.58588 -2.5858 -14.07492 14.0748 25.5722 -3.0686 5.3772 -16.1318Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span class="label">(1/4)</span><h3>Product design</h3><p>From the first sketch to screens ready to build.</p></div>
@@ -121,7 +117,6 @@
   <section class="life pad" id="life">
     <div class="sec-head">
       <h2>Off<br>screen</h2>
-      <span class="label">(Lifestyle)</span>
     </div>
     <div class="tiles">
       <figure><div class="ph" style="--bg:#1f4fff;--fg:#fff"><svg class="icon icon-lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m16.38122 1.701172 2.35776 0.428688c3.67602 0.66834 6.77602 2.10424 9.11602 4.3447 2.35 2.24974 3.8138 5.19694 4.3928 8.67096l0.005 0.02922 0.004 0.02934L35.0926 36H13.2368l2.43102 -10.1874 8.36458 -2.091 -0.97 -3.88064 -10.4459 2.61144 0.00784 0.0314 -0.99778 0.2494 -1.31182 0.328 -0.7931 -1.0952 -3.10274 -4.28436 -1.11812 -1.54396 1.48858 -1.19086 9.59186 -7.67348V1.701172ZM10 40h28.6876l2.6708 8H6.63672l2.6709 -8H10Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span>Add a photo</span></div><figcaption><strong>Chess</strong><span>Learning openings at my own pace</span></figcaption></figure>
@@ -133,7 +128,6 @@
 
   <!-- Contact -->
   <footer class="contact blue pad" id="contact">
-    <span class="label">(Get in touch)</span>
     <a class="hello" href="mailto:you@example.com">Say hello</a>
     <div class="foot">
       <span>© <span id="year">2026</span> Kendra Moss · Icons by <a href="https://www.streamlinehq.com">Streamline</a></span>
