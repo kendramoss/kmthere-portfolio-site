@@ -312,7 +312,12 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
 .stats-table td { padding-left: 12px; color: var(--muted); }
 .stats-table .score { color: var(--ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .stats-rule { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--muted); }
-}
+
+/* Floating note: follows the cursor and stays on the side away from the centre */
+.float-note { position: absolute; left: 0; top: 0; z-index: 5; width: 260px; padding: 12px 14px; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity .2s var(--ease); }
+.float-note.show { opacity: 1; }
+.float-note strong { display: block; margin-bottom: 2px; font-size: 14px; }
+html.js .graph.has-float .node-note { display: none; }
 
 /* Map draws itself in: lines grow out from me, then each activity pops in */
 @media (prefers-reduced-motion: no-preference) {

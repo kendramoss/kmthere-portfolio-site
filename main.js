@@ -456,3 +456,58 @@ document.addEventListener("keydown", (e) => {
   else start();
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 })();
+
+// Off screen: the activity note follows the cursor and sits on the side facing away from the centre (me),
+// so it covers the outer edge, not the links. Keyboard focus puts it just outside the node, also facing out.
+(function () {
+  const graph = document.querySelector('[data-graph]');
+  if (!graph || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const me = graph.querySelector('.node.me');
+  const box = document.createElement('div');
+  box.className = 'float-note'; box.setAttribute('aria-hidden', 'true');
+  graph.append(box); graph.classList.add('has-float');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = null, tx = 0, ty = 0, x = 0, y = 0, raf = null;
+  const centre = () => { const g = graph.getBoundingClientRect(), m = me.getBoundingClientRect(); return [m.left + m.width / 2 - g.left, m.top + m.height / 2 - g.top]; };
+  // Put the box's nearest corner 18px from the point, on the side away from the centre
+  const aim = (px, py) => {
+    const [cx, cy] = centre(), w = box.offsetWidth, h = box.offsetHeight, gap = 18;
+    tx = px >= cx ? px + gap : px - gap - w;
+    ty = py >= cy ? py + gap : py - gap - h;
+    tx = Math.max(-24, tx); // stay clear of the side panel
+    if (!raf) raf = requestAnimationFrame(move);
+  };
+  const move = () => {
+    const k = still ? 1 : .25;
+    x += (tx - x) * k; y += (ty - y) * k;
+    box.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(move) : null;
+  };
+  const open = (btn, px, py) => {
+    const note = btn.querySelector('.node-note');
+    if (!note) return;
+    if (cur !== btn) {
+      box.innerHTML = '';
+      const t = document.createElement('strong'); t.textContent = btn.querySelector('strong').textContent;
+      box.append(t, note.textContent);
+      const first = !cur; cur = btn;
+      aim(px, py);
+      if (first) { x = tx; y = ty; box.style.transform = `translate(${x}px, ${y}px)`; }
+    }
+    box.classList.add('show');
+  };
+  const close = () => { cur = null; box.classList.remove('show'); };
+  const rel = (e) => { const g = graph.getBoundingClientRect(); return [e.clientX - g.left, e.clientY - g.top]; };
+  graph.querySelectorAll('button.node').forEach((b) => {
+    b.addEventListener('mouseenter', (e) => { cur = null; open(b, ...rel(e)); });
+    b.addEventListener('mousemove', (e) => aim(...rel(e)));
+    b.addEventListener('mouseleave', close);
+    b.addEventListener('focus', () => {
+      if (b.matches(':hover')) return;
+      const g = graph.getBoundingClientRect(), d = b.querySelector('.dot').getBoundingClientRect(), [cx, cy] = centre();
+      const nx = d.left + d.width / 2 - g.left, ny = d.top + d.height / 2 - g.top;
+      cur = null; open(b, nx + Math.sign(nx - cx || 1) * d.width / 2, ny + Math.sign(ny - cy || 1) * d.height / 2);
+    });
+    b.addEventListener('blur', close);
+  });
+})();
