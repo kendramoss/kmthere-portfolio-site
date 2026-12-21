@@ -1,14 +1,14 @@
 /* Colours and sizes live here: change these first. */
 :root {
-  --bg: #f7f5f0;
+  --bg: #f6f9fc;
   --surface: #ffffff;
-  --ink: #1b1b1a;
-  --muted: #5f5d58;
-  --line: #e2ded5;
-  --accent: #1f5c4a;
+  --ink: #0f1b2d;
+  --muted: #52607a;
+  --line: #dde5ef;
+  --accent: #2563d9;      /* blue: buttons, links */
+  --accent-2: #17935f;    /* green: highlights */
   --accent-ink: #ffffff;
 
-  --serif: "Instrument Serif", Georgia, serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --wrap: 1120px;
@@ -18,13 +18,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141413;
-    --surface: #1d1d1b;
-    --ink: #f1efe9;
-    --muted: #a8a59d;
-    --line: #2e2d2a;
-    --accent: #7fd1b3;
-    --accent-ink: #10231c;
+    --bg: #0d1420;
+    --surface: #141d2c;
+    --ink: #eef3fa;
+    --muted: #9aa8bf;
+    --line: #243147;
+    --accent: #5b9bff;
+    --accent-2: #3ccf8e;
+    --accent-ink: #08142a;
   }
   .card-media { filter: brightness(0.55) saturate(0.8); }
 }
@@ -78,12 +79,12 @@ a { color: inherit; }
   height: 4rem;
 }
 .logo {
-  font-family: var(--serif);
-  font-size: 1.6rem;
+  font-weight: 700;
+  font-size: 1.35rem;
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
-.logo span { color: var(--accent); font-style: italic; }
+.logo span { color: var(--accent-2); }
 nav { display: flex; gap: 1.75rem; }
 nav a {
   text-decoration: none;
@@ -97,19 +98,19 @@ nav a:hover, nav a.active { color: var(--ink); }
 .hero { padding-block: clamp(4rem, 12vw, 9rem) var(--space); }
 .eyebrow {
   margin: 0 0 1rem;
-  color: var(--accent);
+  color: var(--accent-2);
   font-weight: 600;
   font-size: .95rem;
 }
 h1, h2, h3 { margin: 0; font-weight: 400; }
 h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.75rem, 7vw, 5.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   max-width: 14ch;
 }
-h1 em { color: var(--accent); }
+h1 em { font-style: normal; color: var(--accent); }
 .lead {
   max-width: 52ch;
   margin: 1.75rem 0 2.25rem;
@@ -141,7 +142,7 @@ h1 em { color: var(--accent); }
   margin-bottom: 2.5rem;
 }
 h2 {
-  font-family: var(--serif);
+  font-weight: 700;
   font-size: clamp(2rem, 4vw, 2.75rem);
   letter-spacing: -0.01em;
 }
@@ -215,7 +216,7 @@ h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
   text-decoration: none;
   font-weight: 500;
 }
-.contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+.contact-links a:hover { border-color: var(--accent-2); color: var(--accent-2); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
