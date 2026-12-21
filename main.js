@@ -162,3 +162,63 @@ document.addEventListener("keydown", (e) => {
   const em = hero.querySelector('h1 em');
   em.addEventListener('mouseenter', () => { tween(0, 1, 350); setTimeout(() => tween(1, 0, 900), 380); });
 })();
+
+// Off screen: stats hexagon; hovering or tapping an activity shows what it builds in green
+(function () {
+  const box = document.querySelector('[data-hex]');
+  if (!box) return;
+  // Order: top, then clockwise. Keep in step with the table in index.html
+  const STATS = [['Ambition', 4], ['Cognition', 4], ['Discipline', 5], ['Curiosity', 4], ['Resilience', 5], ['Creativity', 2]];
+  // What each activity builds (same as the blue line under each node)
+  const BUILDS = {
+    hack: ['Ambition', 'Curiosity', 'Creativity', 'Cognition'],
+    chess: ['Cognition', 'Resilience', 'Curiosity'],
+    ff: ['Ambition', 'Discipline', 'Resilience', 'Cognition'],
+    golf: ['Discipline', 'Curiosity'],
+    climb: ['Cognition', 'Resilience', 'Curiosity'],
+    tkd: ['Discipline'],
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 130, CX = 210, CY = 190;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * Math.PI / 3, r = R * v / 5; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+  const poly = (vals) => vals.map((v, i) => pt(i, v).map((n) => n.toFixed(1)).join(',')).join(' ');
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const svg = el('svg', { class: 'hex', viewBox: '0 0 420 390', role: 'img', 'aria-label': 'Stats hexagon. The same numbers are in the table below.' });
+  for (let l = 1; l <= 5; l++) svg.append(el('polygon', { points: poly(Array(6).fill(l)), fill: 'none', stroke: l === 5 ? 'rgb(11 18 32 / .16)' : 'rgb(11 18 32 / .08)' }));
+  STATS.forEach((_, i) => { const [x, y] = pt(i, 5); svg.append(el('line', { x1: CX, y1: CY, x2: x, y2: y, stroke: 'rgb(11 18 32 / .08)' })); });
+  svg.append(el('polygon', { points: poly(STATS.map((s) => s[1])), fill: 'rgb(31 79 255 / .14)', stroke: '#1f4fff', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  const share = el('polygon', { class: 'share', points: poly(Array(6).fill(0)), fill: 'rgb(25 195 125 / .22)', stroke: '#19c37d', 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: 0 });
+  svg.append(share);
+  STATS.forEach((s, i) => {
+    const [x, y] = pt(i, s[1]);
+    svg.append(el('circle', { cx: x, cy: y, r: 5, fill: '#1f4fff', stroke: '#fff', 'stroke-width': 2 }));
+    const [lx, ly] = pt(i, 6.1);
+    const anchor = Math.abs(lx - CX) < 2 ? 'middle' : lx > CX ? 'start' : 'end';
+    const t = el('text', { x: lx.toFixed(1), y: (ly + (i === 0 ? -10 : i === 3 ? 12 : 0)).toFixed(1), 'text-anchor': anchor, 'font-size': 14, fill: '#0b1220' });
+    const n = el('tspan', { 'font-weight': 600 }); n.textContent = s[0];
+    const v = el('tspan', { x: lx.toFixed(1), dy: 17, fill: '#5d6679', 'font-size': 13 }); v.textContent = s[1] + '/5';
+    t.append(n, v); svg.append(t);
+  });
+  box.append(svg);
+
+  const key = document.querySelector('.share-key'), hint = document.querySelector('.share-hint'), name = document.querySelector('[data-share-name]');
+  const nodes = [...document.querySelectorAll('[data-graph] button.node')];
+  let pinned = null;
+  const show = (btn) => {
+    nodes.forEach((b) => b.setAttribute('aria-pressed', String(b === btn && b === pinned)));
+    if (!btn) { share.setAttribute('opacity', 0); key.hidden = true; hint.hidden = false; return; }
+    const builds = BUILDS[btn.dataset.act] || [];
+    // An activity's share: up to 4 (capped at my overall score) where it builds a stat, 1 where it doesn't
+    share.setAttribute('points', poly(STATS.map(([s, v]) => (builds.includes(s) ? Math.min(v, 4) : 1))));
+    share.setAttribute('opacity', 1);
+    name.textContent = btn.querySelector('strong').textContent;
+    key.hidden = false; hint.hidden = true;
+  };
+  nodes.forEach((b) => {
+    b.addEventListener('mouseenter', () => show(b));
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('mouseleave', () => show(pinned));
+    b.addEventListener('blur', () => show(pinned));
+    b.addEventListener('click', () => { pinned = pinned === b ? null : b; show(pinned || b); b.setAttribute('aria-pressed', String(pinned === b)); });
+  });
+})();

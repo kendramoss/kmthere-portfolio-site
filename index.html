@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -130,16 +130,52 @@
     </div>
   </section>
 
-  <!-- Lifestyle: put photos in assets/ and swap each .ph text for an <img> -->
+  <!-- Off screen: activities linked to me, stats rated from my quiz. Edit the stats in main.js (STATS) and the table below together. -->
   <section class="life pad" id="life">
     <div class="sec-head">
       <h2>Off<br>screen</h2>
     </div>
-    <div class="tiles">
-      <figure><div class="ph" style="--bg:#1f4fff;--fg:#fff"><svg class="icon icon-lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="m16.38122 1.701172 2.35776 0.428688c3.67602 0.66834 6.77602 2.10424 9.11602 4.3447 2.35 2.24974 3.8138 5.19694 4.3928 8.67096l0.005 0.02922 0.004 0.02934L35.0926 36H13.2368l2.43102 -10.1874 8.36458 -2.091 -0.97 -3.88064 -10.4459 2.61144 0.00784 0.0314 -0.99778 0.2494 -1.31182 0.328 -0.7931 -1.0952 -3.10274 -4.28436 -1.11812 -1.54396 1.48858 -1.19086 9.59186 -7.67348V1.701172ZM10 40h28.6876l2.6708 8H6.63672l2.6709 -8H10Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span>Add a photo</span></div><figcaption><strong>Chess</strong><span>Learning openings at my own pace</span></figcaption></figure>
-      <figure><div class="ph" style="--bg:#19c37d;--fg:#0b1220"><svg class="icon icon-lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M31.5102 16.49154 24.0008 -0.001953124 16.49018 16.4915 -0.0024414 24.001 16.49022 31.5092l7.51058 16.4934 7.5094 -16.4936 16.4928 -7.508 -16.4928 -7.50946Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span>Add a photo</span></div><figcaption><strong>[YOUR HOBBY]</strong><span>One line about it</span></figcaption></figure>
-      <figure><div class="ph" style="--bg:#dfe7ff;--fg:#1f4fff"><svg class="icon icon-lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M12.6717 32.5002 0.256804 20.0852 21.735 13.30234 30.7032 0.0744628 47.926 17.29736l-13.2278 8.96804 -6.783 21.4782 -12.41506 -12.415 -12.67172 12.6716L0 45.1718l12.6717 -12.6716Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span>Add a photo</span></div><figcaption><strong>[A PLACE YOU LOVE]</strong><span>Why you go there</span></figcaption></figure>
-      <figure><div class="ph" style="--bg:#dbf6e9;--fg:#0c6b43"><svg class="icon icon-lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48"><g><path fill="currentColor" fill-rule="evenodd" d="M12 4h28v36h4V0H12v4ZM4 8h32v40.0054l-16 -9.6686 -16 9.6686V8Z" clip-rule="evenodd" stroke-width="2"></path></g></svg><span>Add a photo</span></div><figcaption><strong>[A BOOK YOU LIKE]</strong><span>Why you would recommend it</span></figcaption></figure>
+    <p class="life-intro">I'm sporty first. I choose each sport for what it teaches me, and it all feeds back into how I work.</p>
+    <ul class="life-key">
+      <li><i class="k-main"></i>Main pursuit</li><li><i class="k-casual"></i>Casual</li><li><i class="k-past"></i>Past</li><li><i class="k-proj"></i>Project it led to</li>
+    </ul>
+    <div class="life-grid">
+      <div class="graph" data-graph>
+        <svg class="edges" viewBox="0 0 780 700" preserveAspectRatio="none" aria-hidden="true"><line x1="390" y1="300" x2="110" y2="400"/><line x1="390" y1="300" x2="250" y2="150"/><line x1="390" y1="300" x2="620" y2="140"/><line x1="390" y1="300" x2="690" y2="400"/><line x1="390" y1="300" x2="470" y2="580"/><line x1="390" y1="300" x2="200" y2="580"/><line x1="250" y1="150" x2="60" y2="150"/></svg>
+        <span class="led" style="--x:19.87%;--y:21.43%" aria-hidden="true">led to</span>
+        <div class="node me" style="--x:50.00%;--y:42.86%" aria-hidden="true"><span class="dot"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M42 64 L42 12 A52 52 0 0 1 94 64 Z" fill="#19c37d"/><circle cx="40" cy="66" r="24" fill="#fff"/><circle cx="20" cy="50" r="12" fill="#fff"/><polygon points="10,45 0,50 10,55" fill="#19c37d"/><circle cx="17" cy="47" r="2.5" fill="#0b1220"/></svg></span></div>
+        <a class="node proj" href="#work" style="--x:7.69%;--y:21.43%"><span class="dot"><img src="assets/work/open-point.jpg?v=2" alt="" width="96" height="68" loading="lazy"></span><span class="node-text"><strong>open-point</strong><span>From Selected work</span></span></a>
+        <button class="node main" type="button" style="--x:14.10%;--y:57.14%" data-act="hack" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M29.9998 2 7.99976 24l16.00004 16 22 -22V2h-16Zm2.6172 10.55452 -4.0624 4.0625 2.8284 2.82842 4.0624 -4.0625 -2.8284 -2.82842ZM5.58578 27.586l-3.999994 4 2.828434 2.8284 4 -4 -2.82844 -2.8284Zm-3 15 9 -9 2.82844 2.8284 -9 9 -2.82844 -2.8284Zm11.00012 0.9998 4 -4 2.8285 2.8284 -4.00006 4 -2.82844 -2.8284ZM7 11h8.34292l-10.17146 10.1714L1 17l6 -6Zm24 36 -4.1716 -4.1716L37 32.6566V41l-6 6Z"/></svg></span><span class="node-text"><strong>Hackathons</strong><span>4 since November</span><span class="attrs">Ambition · Curiosity · Creativity · Cognition</span></span></button>
+        <button class="node main" type="button" style="--x:32.05%;--y:21.43%" data-act="chess" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="m16.38122 1.701172 2.35776 0.428688c3.67602 0.66834 6.77602 2.10424 9.11602 4.3447 2.35 2.24974 3.8138 5.19694 4.3928 8.67096l0.005 0.02922 0.004 0.02934L35.0926 36H13.2368l2.43102 -10.1874 8.36458 -2.091 -0.97 -3.88064 -10.4459 2.61144 0.00784 0.0314 -0.99778 0.2494 -1.31182 0.328 -0.7931 -1.0952 -3.10274 -4.28436 -1.11812 -1.54396 1.48858 -1.19086 9.59186 -7.67348V1.701172ZM10 40h28.6876l2.6708 8H6.63672l2.6709 -8H10Z"/></svg></span><span class="node-text"><strong>Chess</strong><span>Goal: 1000 Elo</span><span class="attrs">Cognition · Resilience · Curiosity</span></span></button>
+        <button class="node main" type="button" style="--x:79.49%;--y:20.00%" data-act="ff" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2 2h44v18h-4V6h-4v14c0 6.7022 -4.7096 12.3044 -11 13.6778v6.3226H38v6H10v-6h11v-6.3226C14.70964 32.3044 10 26.7022 10 20V6H6v14H2V2Z"/></svg></span><span class="node-text"><strong>Flag football</strong><span>Aiming for nationals</span><span class="attrs">Ambition · Discipline · Resilience · Cognition</span></span><span class="node-note">Found it when I was lost.</span></button>
+        <button class="node casual" type="button" style="--x:88.46%;--y:57.14%" data-act="golf" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2 1.011718 48.0016 20.001 10 35.688v10.313H2V1.011718Z"/></svg></span><span class="node-text"><strong>Golf</strong><span>Driving range</span><span class="attrs">Discipline · Curiosity</span></span></button>
+        <button class="node casual" type="button" style="--x:60.26%;--y:82.86%" data-act="climb" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M21.43 2h18v14h-14v4.252l19.5092 22.4356L47.8194 46H0.1835938L2.888 42.7262l18.542 -22.4454V2ZM17.08244 31.824l2.34748 2.3476 2.58588 -2.5858 1.4142 -1.4142 1.4142 1.4142 2.5858 2.5858 2.569 -2.5692 -6.53 -7.5094 -6.38656 7.731Z"/></svg></span><span class="node-text"><strong>Climbing</strong><span>Despite a fear of heights</span><span class="attrs">Cognition · Resilience · Curiosity</span></span></button>
+        <button class="node past" type="button" style="--x:25.64%;--y:82.86%" data-act="tkd" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M44 3.75986V0l-3.1178 2.1014 -0.781 0.5264c-4.5936 3.09602 -10.7262 2.5595 -14.7124 -1.287142L24 0.000460624 22.6112 1.340658C18.62504 5.1873 12.49234 5.72382 7.8988 2.62778l-0.781 -0.52638L4 0.0000064374V37.1928l1.0497 0.5668 17.9999 9.72 0.9502 0.5132 0.9504 -0.5132 18 -9.72 1.0498 -0.5668V3.75986Z"/></svg></span><span class="node-text"><strong>Taekwondo</strong><span>9 years of poomsae</span><span class="attrs">Discipline</span></span></button>
+      </div>
+      <div class="stats">
+        <div class="stats-head"><h3>Stats</h3><span class="tag">Rated from my quiz</span></div>
+        <p class="stats-key"><span><i class="s-me"></i>Me overall</span><span class="share-key" hidden><i class="s-act"></i><span data-share-name></span></span><span class="share-hint">Hover or tap an activity to see what it builds</span></p>
+        <div class="hex-wrap" data-hex></div>
+        <table class="stats-table">
+          <caption class="sr">Stats out of 5, with what backs each one</caption>
+          <tr><th scope="row">Ambition</th><td>A home of my own, a life I enjoy and a long career in software engineering. Along the way: nationals and 1000 Elo</td><td class="score">4/5</td></tr>
+          <tr><th scope="row">Cognition</th><td>Chess, reading plays in flag football, solving climbing routes, untangling messy hackathon problems</td><td class="score">4/5</td></tr>
+          <tr><th scope="row">Discipline</th><td>Best attendance rating you'll see. 9 years of taekwondo, 4–5 days a week in high school</td><td class="score">5/5</td></tr>
+          <tr><th scope="row">Curiosity</th><td>A new field every hackathon, chess openings, golf and climbing for the fun of learning</td><td class="score">4/5</td></tr>
+          <tr><th scope="row">Resilience</th><td>Losing at chess and going again, falling off routes, and flag football found me when I was lost</td><td class="score">5/5</td></tr>
+          <tr><th scope="row">Creativity</th><td>Building working apps from nothing at hackathons</td><td class="score">2/5</td></tr>
+        </table>
+        <p class="stats-rule">How it is rated: each stat scores by how many of my activities build it (1 activity = 2, 2–3 = 3, 4 or more = 4). My two core traits, Discipline and Resilience, are 5. Ambition gets +1 for life goals beyond sport.</p>
+      </div>
+    </div>
+    <h3 class="why-h">Why each one</h3>
+    <div class="why">
+        <div><div class="why-top"><h4>Chess</h4><span>Goal: 1000 Elo</span></div><p>Thinking moves ahead, losing and going again, and a whole new world to learn. I built open-point to practise openings.</p></div>
+        <div><div class="why-top"><h4>Flag football</h4><span>Aiming for nationals</span></div><p>I play offence, and catching is my favourite part of the game. I'll always be early for training.</p></div>
+        <div><div class="why-top"><h4>Golf</h4><span>Driving range</span></div><p>The driving range is my reset: one ball, one swing, full focus until it flies right.</p></div>
+        <div><div class="why-top"><h4>Climbing</h4><span>Despite a fear of heights</span></div><p>I'm afraid of heights, and I climb anyway. I read every route before I move, and every fall is a reason to try again.</p></div>
+        <div><div class="why-top"><h4>Taekwondo</h4><span>9 years of poomsae, retired</span></div><p>Nine years of poomsae built my routine: 4–5 days a week in high school, often weekends too. I was picked for nationals at 16yo and chose to step away.</p></div>
+        <div><div class="why-top"><h4>Hackathons</h4><span>4 since November</span></div><p>Each one drops me into a new field. I go from nothing to a working app in days, and it's where I learn fastest.</p></div>
     </div>
   </section>
 
@@ -154,6 +190,6 @@
   </main>
 </div>
 
-  <script src="main.js?v=11"></script>
+  <script src="main.js?v=12"></script>
 </body>
 </html>
