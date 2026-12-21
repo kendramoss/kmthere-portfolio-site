@@ -218,7 +218,7 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 .svc h3 { margin: 6px 0; font-family: var(--display); font-size: 22px; letter-spacing: -.02em; }
 .svc p { font-size: 15px; }
 
-/* Off screen: activity graph, stats hexagon, why each one */
+/* Off screen: activity graph (notes show on hover) and stats hexagon */
 .life { padding-block: clamp(80px, 9vw, 120px); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .life .sec-head { margin-bottom: 16px; }
@@ -252,16 +252,17 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 .node-text { display: flex; flex-direction: column; padding: 2px 6px; border-radius: 4px; background: var(--white); font-size: 13px; line-height: 1.4; }
 .node-text > span { color: var(--muted); font-size: 12px; }
 .node-text .attrs { margin-top: 3px; color: var(--blue); font-size: 11px; font-weight: 600; }
-.node-note { position: absolute; bottom: calc(100% + 10px); left: 50%; width: 200px; margin-left: -100px; padding: 10px 12px; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; opacity: 0; transform: translateY(4px); transition: opacity .2s var(--ease), transform .2s var(--ease); pointer-events: none; }
+.node-note { position: absolute; z-index: 2; bottom: calc(100% + 10px); left: 50%; width: 260px; margin-left: -130px; padding: 12px 14px; line-height: 1.5; text-align: left; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; opacity: 0; transform: translateY(4px); transition: opacity .2s var(--ease), transform .2s var(--ease); pointer-events: none; }
 button.node:hover .dot, button.node:focus-visible .dot, button.node[aria-pressed="true"] .dot, a.node:hover .dot { transform: scale(1.06); }
 button.node[aria-pressed="true"] .dot { box-shadow: 0 0 0 4px var(--white), 0 0 0 7px var(--green); }
 button.node.past[aria-pressed="true"] .dot { box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 4px var(--white), 0 0 0 7px var(--green); }
 button.node:hover .node-note, button.node:focus-visible .node-note, button.node[aria-pressed="true"] .node-note { opacity: 1; transform: none; }
+.node:hover, .node:focus-visible { z-index: 3; }
 .node:focus-visible { outline: none; }
 .node:focus-visible .node-text strong { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 
 .stats-head { display: flex; align-items: center; gap: 10px; }
-.stats-head h3, .why-h { font-family: var(--display); font-size: 32px; letter-spacing: -.03em; }
+.stats-head h3 { font-family: var(--display); font-size: 32px; letter-spacing: -.03em; }
 .tag { padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--white); font-size: 11px; font-weight: 600; }
 .stats-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .stats-key > span { display: inline-flex; align-items: center; gap: 6px; }
@@ -284,16 +285,6 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
   .stats-head { grid-area: head; } .stats-key { grid-area: key; } .hex-wrap { grid-area: hex; margin: 20px 0 0; } .stats-table { grid-area: table; margin-top: 28px; } .stats-rule { grid-area: rule; }
 }
 
-.why-h { margin-top: 72px; }
-.why { display: grid; grid-template-columns: 1fr; gap: 0 40px; margin-top: 16px; }
-@media (min-width: 700px) { .why { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .why { grid-template-columns: repeat(3, 1fr); } }
-.why > div { padding: 20px 0; border-top: 1px solid rgb(11 18 32 / .12); }
-.why-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.why h4 { margin: 0; font-family: var(--display); font-size: 22px; letter-spacing: -.02em; }
-.why-top span { font-size: 13px; color: var(--muted); text-align: right; }
-.why p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #3b4456; }
-
 /* Phones: the graph becomes a list of activities */
 @media (max-width: 760px) {
   .graph { aspect-ratio: auto; display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -302,7 +293,7 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
   .node .icon, .node.main .icon { width: 22px; height: 22px; }
   .node .dot { box-shadow: none; }
   .node { flex-wrap: wrap; }
-  .node-note { position: static; flex-basis: 100%; width: auto; margin: -8px 0 0 66px; padding: 0; background: none; color: var(--ink); font-size: 12px; font-style: normal; opacity: 1; transform: none; }
+  .node-note { position: static; flex-basis: 100%; width: auto; margin: -6px 0 0 72px; padding: 0; background: none; color: #3b4456; font-size: 14px; font-style: normal; opacity: 1; transform: none; }
 }
 
 /* Contact */
