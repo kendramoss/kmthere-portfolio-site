@@ -77,3 +77,30 @@ document.addEventListener("keydown", (e) => {
     box.append(el("p", null, "Updates could not load."));
   }
 })();
+
+// Loader: first visit per tab session only. Picks a random dance, then ta-da, then the page.
+(function () {
+  const root = document.documentElement;
+  const loader = document.querySelector('.loader');
+  if (!loader || !root.classList.contains('is-loading')) return;
+  const dances = ['tap', 'step', 'wiggle', 'hop'];
+  loader.classList.add('d-' + dances[Math.floor(Math.random() * dances.length)]);
+  const timers = [];
+  const done = () => {
+    timers.forEach(clearTimeout);
+    root.classList.remove('is-loading');
+    loader.remove();
+    try { sessionStorage.setItem('danced', '1'); } catch (e) {}
+  };
+  const leave = () => {
+    loader.classList.add('cover', 'leave');
+    timers.push(setTimeout(done, 650));
+  };
+  timers.push(setTimeout(() => loader.classList.add('tada'), 2000));
+  timers.push(setTimeout(() => loader.classList.add('cover'), 2700));
+  timers.push(setTimeout(() => loader.classList.add('leave'), 3200));
+  timers.push(setTimeout(done, 3850));
+  // Click or any key skips it
+  loader.addEventListener('click', () => { timers.forEach(clearTimeout); leave(); });
+  addEventListener('keydown', function skip() { removeEventListener('keydown', skip); if (loader.isConnected) { timers.forEach(clearTimeout); leave(); } });
+})();

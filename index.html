@@ -9,9 +9,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <script>try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-stage">
+      <svg class="loader-bird" viewBox="-6 -4 112 124">
+        <g class="lb-body">
+          <g class="lb-legL"><rect x="32.5" y="84" width="3" height="20" rx="1.5" fill="#0b1220"/><rect x="26" y="102" width="11" height="3" rx="1.5" fill="#0b1220"/></g>
+          <g class="lb-legR"><rect x="45.5" y="84" width="3" height="20" rx="1.5" fill="#0b1220"/><rect x="39" y="102" width="11" height="3" rx="1.5" fill="#0b1220"/></g>
+          <g class="lb-wing"><path d="M42 64 L42 12 A52 52 0 0 1 94 64 Z" fill="#19c37d"/></g>
+          <circle cx="40" cy="66" r="24" fill="#1f4fff"/>
+          <g class="lb-head"><circle cx="20" cy="50" r="12" fill="#1f4fff"/><polygon points="10,45 0,50 10,55" fill="#19c37d"/><circle cx="17" cy="47" r="2.5" fill="#ffffff"/></g>
+        </g>
+      </svg>
+      <span class="loader-shadow"></span>
+      <span class="loader-label"><span class="ll-1">(Loading)</span><span class="ll-2">(Landing)</span></span>
+    </div>
+    <div class="loader-curtain"></div>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
 
 <div class="layout">
@@ -126,6 +143,6 @@
   </main>
 </div>
 
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>

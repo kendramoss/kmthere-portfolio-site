@@ -188,3 +188,85 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
   .now-item { grid-template-columns: 1fr; gap: 6px; }
   .now-when { text-align: left; }
 }
+
+/* Loader: a dancing bird on first visit (random dance, always ends in ta-da) */
+.loader { display: none; }
+html.is-loading { overflow: hidden; }
+html.is-loading .loader {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  background: #ffffff; cursor: pointer;
+  transition: transform .6s cubic-bezier(.65,0,.35,1);
+}
+.loader.leave { transform: translateY(-100%); }
+.loader-stage { display: flex; flex-direction: column; align-items: center; }
+.loader-bird { width: 150px; height: 166px; overflow: visible; }
+.loader-shadow { width: 72px; height: 6px; margin-top: -22px; border-radius: 50%; background: rgb(11 18 32 / .12); }
+.loader-label { position: relative; width: 96px; height: 18px; margin-top: 18px; font-size: 13px; color: var(--muted); text-align: center; }
+.loader-label span { position: absolute; inset: 0; transition: opacity .25s, transform .25s; }
+.loader-label .ll-2 { opacity: 0; transform: translateY(6px); }
+.loader.tada .ll-1 { opacity: 0; }
+.loader.tada .ll-2 { opacity: 1; transform: none; }
+.loader-curtain { position: absolute; inset: 0; background: var(--blue); transform: translateY(100%); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.loader.cover .loader-curtain { transform: none; }
+
+.lb-body { transform-origin: 40px 104px; }
+.lb-legL { transform-origin: 34px 84px; }
+.lb-legR { transform-origin: 47px 84px; }
+.lb-wing { transform-origin: 42px 64px; }
+.lb-head { transform-origin: 26px 58px; }
+.loader [class^="lb-"] { animation-duration: 2s; animation-timing-function: cubic-bezier(.45,0,.3,1); animation-fill-mode: both; }
+
+/* Tap dance */
+.d-tap .lb-body { animation-name: tap-body; }
+.d-tap .lb-legL { animation-name: tap-legL; }
+.d-tap .lb-legR { animation-name: tap-legR; }
+.d-tap .lb-head { animation-name: tap-head; }
+@keyframes tap-body { 0%,20%,40%,60%,80%,100% { transform: none; } 10%,30%,50%,70%,90% { transform: translateY(3px) scaleY(.96); } }
+@keyframes tap-legL { 0%,20%,40%,60%,80%,100% { transform: none; } 10%,50%,90% { transform: translateY(-8px) rotate(-12deg); } }
+@keyframes tap-legR { 0%,10%,40%,50%,80%,100% { transform: none; } 30%,70% { transform: translateY(-8px) rotate(12deg); } }
+@keyframes tap-head { 0%,100% { transform: none; } 10%,50%,90% { transform: rotate(-10deg); } 30%,70% { transform: rotate(10deg); } }
+
+/* Two-step */
+.d-step .lb-body { animation-name: step-body; }
+.d-step .lb-legL { animation-name: step-legL; }
+.d-step .lb-legR { animation-name: step-legR; }
+.d-step .lb-wing { animation-name: step-wing; }
+@keyframes step-body { 0%,100% { transform: none; } 14% { transform: translate(-14px,-6px); } 25% { transform: translate(-14px,0); } 39% { transform: translate(14px,-6px); } 50% { transform: translate(14px,0); } 64% { transform: translate(-14px,-6px); } 75% { transform: translate(-14px,0); } 89% { transform: translate(6px,-4px); } }
+@keyframes step-legL { 0%,25%,50%,75%,100% { transform: none; } 14%,64% { transform: rotate(18deg); } 39%,89% { transform: rotate(-8deg); } }
+@keyframes step-legR { 0%,25%,50%,75%,100% { transform: none; } 14%,64% { transform: rotate(8deg); } 39%,89% { transform: rotate(-18deg); } }
+@keyframes step-wing { 0%,21%,46%,71%,96%,100% { transform: none; } 14%,39%,64%,89% { transform: rotate(-30deg); } }
+
+/* Wiggle */
+.d-wiggle .lb-body { animation-name: wig-body; }
+.d-wiggle .lb-head { animation-name: wig-head; }
+.d-wiggle .lb-wing { animation-name: wig-wing; }
+.d-wiggle .lb-legL { animation-name: wig-legL; }
+.d-wiggle .lb-legR { animation-name: wig-legR; }
+@keyframes wig-body { 0%,100% { transform: none; } 12.5%,37.5%,62.5%,87.5% { transform: rotate(-9deg); } 25%,50%,75% { transform: rotate(9deg); } }
+@keyframes wig-head { 0%,100% { transform: none; } 12.5%,37.5%,62.5%,87.5% { transform: rotate(12deg); } 25%,50%,75% { transform: rotate(-12deg); } }
+@keyframes wig-wing { 0%,100% { transform: none; } 6%,31%,56%,81% { transform: rotate(-22deg); } 19%,44%,69%,94% { transform: rotate(-4deg); } }
+@keyframes wig-legL { 0%,100% { transform: none; } 12.5%,37.5%,62.5%,87.5% { transform: rotate(10deg); } 25%,50%,75% { transform: rotate(-4deg); } }
+@keyframes wig-legR { 0%,100% { transform: none; } 12.5%,37.5%,62.5%,87.5% { transform: rotate(4deg); } 25%,50%,75% { transform: rotate(-10deg); } }
+
+/* Happy hops */
+.d-hop .lb-body { animation-name: hop-body; }
+.d-hop .lb-legL { animation-name: hop-legL; }
+.d-hop .lb-legR { animation-name: hop-legR; }
+.d-hop .lb-wing { animation-name: hop-wing; }
+@keyframes hop-body { 0%,100% { transform: none; } 8%,40%,72% { transform: translateY(4px) scaleY(.92); } 20%,52%,84% { transform: translateY(-26px); } 32%,64%,96% { transform: none; } }
+@keyframes hop-legL { 0%,8%,32%,40%,64%,72%,96%,100% { transform: none; } 20%,52%,84% { transform: rotate(22deg); } }
+@keyframes hop-legR { 0%,8%,32%,40%,64%,72%,96%,100% { transform: none; } 20%,52%,84% { transform: rotate(-22deg); } }
+@keyframes hop-wing { 0%,8%,32%,40%,64%,72%,96%,100% { transform: none; } 20%,52%,84% { transform: rotate(-26deg); } }
+
+/* Ta-da: every dance ends here */
+.loader.tada [class^="lb-"] { animation-duration: .45s; animation-timing-function: cubic-bezier(.22,1,.36,1); animation-fill-mode: forwards; }
+.loader.tada .lb-body { animation-name: tada-body; }
+.loader.tada .lb-wing { animation-name: tada-wing; }
+.loader.tada .lb-legL { animation-name: tada-legL; }
+.loader.tada .lb-legR { animation-name: tada-legR; }
+.loader.tada .lb-head { animation-name: tada-head; }
+@keyframes tada-body { 0% { transform: none; } 40% { transform: translateY(4px) scaleY(.92); } 100% { transform: translateY(-4px); } }
+@keyframes tada-wing { 0% { transform: none; } 100% { transform: rotate(-40deg); } }
+@keyframes tada-legL { 0% { transform: none; } 100% { transform: rotate(-10deg); } }
+@keyframes tada-legR { 0% { transform: none; } 100% { transform: rotate(14deg); } }
+@keyframes tada-head { 0% { transform: none; } 100% { transform: rotate(-8deg); } }
