@@ -245,12 +245,9 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 .life-key .k-proj { width: 18px; height: 13px; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); }
 
 .life-grid { display: grid; gap: 48px 64px; margin-top: 32px; align-items: start; }
-.stats-more { display: grid; gap: 0 48px; }
 @media (min-width: 1200px) {
   .life-grid { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 32px 48px; }
   .stats { align-self: center; }
-  .stats-more { grid-column: 1 / -1; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-  .stats-more .stats-rule { margin-top: 16px; }
 }
 
 .graph { position: relative; width: 100%; max-width: 720px; aspect-ratio: 780 / 700; }
@@ -293,7 +290,11 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
 .node:focus-visible { outline: none; }
 .node:focus-visible .node-text strong { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 
-.stats-head { display: flex; align-items: center; gap: 10px; }
+.stats-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.stats-toggle { margin-left: auto; padding: 6px 12px; border: 1px solid rgb(11 18 32 / .2); border-radius: 16px; background: var(--white); color: var(--ink); font: 500 13px/1.2 var(--sans); transition: border-color .2s var(--ease), background .2s var(--ease); }
+.stats-toggle:hover { border-color: var(--ink); }
+.stats-toggle[aria-expanded="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.stats-notes .stats-table { margin-top: 20px; }
 .stats-head h3 { font-family: var(--display); font-size: 32px; letter-spacing: -.03em; }
 .tag { padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--white); font-size: 11px; font-weight: 600; }
 .stats-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
@@ -512,4 +513,50 @@ html.is-loading .loader {
   a, button, [role="button"], .loader, .cx { cursor: url("assets/cursors/tap.svg") 13 8, pointer; }
   a:active, button:active { cursor: url("assets/cursors/click.svg") 11 11, pointer; }
   .hello, .hello:active { cursor: url("assets/cursors/rock.svg") 8 4, pointer; }
+}
+
+/* One section per screen on laptops and desktops: each scroll snaps to the next section */
+@media (min-width: 1000px) and (min-height: 600px) {
+  html { scroll-snap-type: y mandatory; }
+  .content > section, .content > footer { box-sizing: border-box; height: 100vh; height: 100svh; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-block: clamp(28px, 6svh, 72px); }
+  .content > .hero { justify-content: flex-start; padding-block: 64px 40px; }
+  .contact .hello { margin-top: auto; }
+  .contact .foot { margin-top: auto; }
+  .content h2 { font-size: min(6.4vw, 11svh); }
+  .work h2 br, .life h2 br { display: none; }
+  .work .sec-head, .life .sec-head { margin-bottom: 2svh; }
+
+  /* Work fits: picture and cards size to the screen height */
+  .slide { grid-template-columns: auto minmax(0, 1fr); }
+  .slide-media img { width: auto; height: 36svh; max-width: 100%; }
+  .slide h3 { font-size: min(4.6vw, 7svh); }
+  .what { margin-top: 1.5svh; font-size: 16px; }
+  .result { margin-top: 1.5svh; }
+  .strip-head { margin-top: 3svh; padding-top: 2svh; }
+  .strip { margin-top: 1.5svh; padding-bottom: 8px; }
+  .pick { flex-basis: calc(15svh * 1.6); }
+  .bar { margin-bottom: 8px; }
+  .pick-cap { padding-top: 8px; }
+  .pick-cap strong { font-size: 18px; }
+
+  /* Off screen fits: the map and the hexagon size to the screen height */
+  .life-intro { font-size: 16px; }
+  .life-grid { margin-top: 2svh; align-items: center; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 32px 40px; }
+  .graph { width: min(100%, calc((100svh - 330px) * 780 / 540)); aspect-ratio: 780 / 540; }
+  .hex-wrap { max-width: min(420px, calc((100svh - 400px) * 420 / 390)); }
+  .pick-cap { flex-direction: column; gap: 0; }
+  /* the map scales as one picture: node sizes and text follow the map's width */
+  .graph { container-type: inline-size; }
+  .node { --s: 6.4cqw; width: 21cqw; margin-left: -10.5cqw; gap: 1cqw; }
+  .node.main { --s: 8cqw; }
+  .node.me { --s: 10.8cqw; width: var(--s); margin-left: calc(var(--s) / -2); }
+  .node.proj { --s: 6.7cqw; }
+  .node.proj .dot { width: 9.5cqw; }
+  .node .icon { width: 2.6cqw; height: 2.6cqw; }
+  .node.main .icon { width: 3.1cqw; height: 3.1cqw; }
+  .node.me .dot svg { width: 6.2cqw; height: 6.2cqw; }
+  .node-text { font-size: clamp(10px, 1.55cqw, 12px); }
+  .node-text > span { font-size: clamp(9.5px, 1.42cqw, 11px); }
+  .node-text .attrs { font-size: clamp(9px, 1.35cqw, 10.5px); }
+  .led { font-size: clamp(10px, 1.55cqw, 12px); }
 }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('danced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -72,7 +72,7 @@
   <!-- Work: each project needs one <article class="slide"> and one <button class="pick"> with the next data-i; thumbnails are 1200x900 in assets/work -->
   <section class="work pad" id="work">
     <div class="sec-head">
-      <h2>Selected<br>work</h2>
+      <h2>Selected <br>work</h2>
       <span class="label">4 projects</span>
     </div>
     <div class="feature" data-feature>
@@ -162,7 +162,7 @@
   <!-- Off screen: activities linked to me, stats rated from my quiz. Edit the stats in main.js (STATS) and the table below together. -->
   <section class="life pad" id="life">
     <div class="sec-head">
-      <h2>Off<br>screen</h2>
+      <h2>Off <br>screen</h2>
     </div>
     <p class="life-intro">I'm sporty first. I choose each sport for what it teaches me, and it all feeds back into how I work.</p>
     <ul class="life-key">
@@ -183,12 +183,10 @@
         <button class="node past" type="button" style="--x:25.64%;--y:82.86%;--i:7" data-act="tkd" aria-pressed="false"><span class="dot"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M44 3.75986V0l-3.1178 2.1014 -0.781 0.5264c-4.5936 3.09602 -10.7262 2.5595 -14.7124 -1.287142L24 0.000460624 22.6112 1.340658C18.62504 5.1873 12.49234 5.72382 7.8988 2.62778l-0.781 -0.52638L4 0.0000064374V37.1928l1.0497 0.5668 17.9999 9.72 0.9502 0.5132 0.9504 -0.5132 18 -9.72 1.0498 -0.5668V3.75986Z"/></svg></span><span class="node-text"><strong>Taekwondo</strong><span>9 years of poomsae</span><span class="attrs">Discipline</span></span><span class="node-note">Nine years of poomsae built my routine: 4–5 days a week in high school, often weekends too. I was picked for nationals at 16yo and chose to step away.</span></button>
       </div>
       <div class="stats">
-        <div class="stats-head"><h3>Stats</h3><span class="tag">Rated from my quiz</span></div>
+        <div class="stats-head"><h3>Stats</h3><span class="tag">Rated from my quiz</span><button class="stats-toggle" type="button" aria-expanded="false" aria-controls="stats-notes">What backs each stat</button></div>
         <p class="stats-key"><span><i class="s-me"></i>Me overall</span><span class="share-key" hidden><i class="s-act"></i><span data-share-name></span></span><span class="share-hint">Hover or tap an activity to see what it builds</span></p>
         <div class="hex-wrap" data-hex></div>
-
-      </div>
-      <div class="stats-more">
+        <div class="stats-notes" id="stats-notes" hidden>
         <table class="stats-table">
           <caption class="sr">Stats out of 5, with what backs each one</caption>
           <tr><th scope="row">Ambition</th><td>A home of my own, a life I enjoy and a long career in software engineering. Along the way: nationals and 1000 Elo</td><td class="score">4/5</td></tr>
@@ -199,6 +197,8 @@
           <tr><th scope="row">Creativity</th><td>Building working apps from nothing at hackathons</td><td class="score">2/5</td></tr>
         </table>
         <p class="stats-rule">How it is rated: each stat scores by how many of my activities build it (1 activity = 2, 2–3 = 3, 4 or more = 4). My two core traits, Discipline and Resilience, are 5. Ambition gets +1 for life goals beyond sport.</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -214,6 +214,6 @@
   </main>
 </div>
 
-  <script src="main.js?v=16"></script>
+  <script src="main.js?v=17"></script>
 </body>
 </html>

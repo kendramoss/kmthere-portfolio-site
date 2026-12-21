@@ -183,7 +183,7 @@ document.addEventListener("keydown", (e) => {
   const pt = (i, v) => { const a = -Math.PI / 2 + i * Math.PI / 3, r = R * v / 5; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
   const poly = (vals) => vals.map((v, i) => pt(i, v).map((n) => n.toFixed(1)).join(',')).join(' ');
   const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  const svg = el('svg', { class: 'hex', viewBox: '0 0 420 390', role: 'img', 'aria-label': 'Stats hexagon. The same numbers are in the table below.' });
+  const svg = el('svg', { class: 'hex', viewBox: '0 0 420 390', role: 'img', 'aria-label': 'Stats hexagon. The same numbers are in the table under the What backs each stat button.' });
   for (let l = 1; l <= 5; l++) svg.append(el('polygon', { points: poly(Array(6).fill(l)), fill: 'none', stroke: l === 5 ? 'rgb(11 18 32 / .16)' : 'rgb(11 18 32 / .08)' }));
   STATS.forEach((_, i) => { const [x, y] = pt(i, 5); svg.append(el('line', { x1: CX, y1: CY, x2: x, y2: y, stroke: 'rgb(11 18 32 / .08)' })); });
   svg.append(el('polygon', { points: poly(STATS.map((s) => s[1])), fill: 'rgb(31 79 255 / .14)', stroke: '#1f4fff', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
@@ -509,5 +509,18 @@ document.addEventListener("keydown", (e) => {
       cur = null; open(b, nx + Math.sign(nx - cx || 1) * d.width / 2, ny + Math.sign(ny - cy || 1) * d.height / 2);
     });
     b.addEventListener('blur', close);
+  });
+})();
+
+// Stats: swap between the hexagon and the table of what backs each stat
+(function () {
+  const btn = document.querySelector('.stats-toggle');
+  if (!btn) return;
+  const notes = document.getElementById('stats-notes'), hex = document.querySelector('[data-hex]'), key = document.querySelector('.stats-key');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Back to the hexagon' : 'What backs each stat';
+    notes.hidden = !open; hex.hidden = open; key.hidden = open;
   });
 })();
