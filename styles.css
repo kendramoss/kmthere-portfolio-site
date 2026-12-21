@@ -81,7 +81,7 @@ h1, h2, h3, p { margin: 0; }
 .squig path { fill: none; stroke: var(--green); stroke-width: .08em; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .25em .06em .22em; margin: -.25em -.06em -.22em; }
 .hero h1 .w > span { display: inline-block; }
-.cx { display: inline-block; cursor: default; }
+.cx { display: inline-block; }
 .cx .ch { display: inline-block; }
 @keyframes settle { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { transform: none; } }
 @keyframes jumble { 0%, 100% { transform: none; } 35% { transform: translate(calc(var(--x) * .6), calc(var(--y) * .6)) rotate(var(--r)); } }
@@ -394,4 +394,12 @@ html.is-loading .loader {
   html.js .now-item[data-reveal].in::after, html.js .svc[data-reveal].in::before { transform: none; }
   html.js .now-item[data-reveal] > * { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease) calc(var(--d, 0s) + .2s), transform .6s var(--ease) calc(var(--d, 0s) + .2s); }
   html.js .now-item[data-reveal].in > * { opacity: 1; transform: none; }
+}
+
+/* Cursors: Streamline Sharp Solid icons, dark with a white edge so they show on blue and white */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("assets/cursors/arrow.svg") 3 3, auto; }
+  a, button, [role="button"], .loader, .cx { cursor: url("assets/cursors/tap.svg") 13 8, pointer; }
+  a:active, button:active { cursor: url("assets/cursors/click.svg") 11 11, pointer; }
+  .hello, .hello:active { cursor: url("assets/cursors/rock.svg") 8 4, pointer; }
 }
