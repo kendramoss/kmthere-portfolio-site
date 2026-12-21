@@ -255,6 +255,11 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 
 .graph { position: relative; width: 100%; max-width: 720px; aspect-ratio: 780 / 700; }
 .edges { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plexus { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); display: none; pointer-events: none; }
+html.js .graph.has-plexus .plexus { display: block; }
+html.js .graph.has-plexus .edges { display: none; }
+html.js .graph[data-reveal] .plexus { opacity: 0; transition: opacity 1.2s var(--ease) .1s; }
+html.js .graph[data-reveal].in .plexus { opacity: 1; }
 .edges line { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke .2s var(--ease), opacity .2s var(--ease); }
 .led { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); padding: 1px 10px; border: 1px solid var(--ink); border-radius: 11px; background: var(--white); font-size: 12px; }
 .node { --s: 50px; position: absolute; left: var(--x); top: var(--y); width: 150px; margin: calc(var(--s) / -2) 0 0 -75px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; }
@@ -277,7 +282,7 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6.4vw
 .node { transition: opacity .3s var(--ease); }
 .node .dot { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s var(--ease); }
 button.node:hover .dot, button.node:focus-visible .dot, button.node[aria-pressed="true"] .dot, a.node:hover .dot { transform: scale(1.14); }
-.graph.is-on button.node:not(.on), .graph.is-on .node.proj { opacity: .4; }
+.graph.is-on button.node:not(.on):not(.near), .graph.is-on .node.proj:not(.near) { opacity: .35; }
 .edges line.on { stroke: var(--green); stroke-width: 4; }
 .graph.is-on .edges line:not(.on) { opacity: .25; }
 .graph.is-on .node.me .dot { transform: scale(1.06); }
@@ -318,14 +323,14 @@ button.node:hover .node-note, button.node:focus-visible .node-note, button.node[
   html.js .graph[data-reveal] .led { --i: 8; transform: translate(-50%, -50%) scale(.6); }
   html.js .graph[data-reveal].in .node { opacity: 1; transform: none; }
   html.js .graph[data-reveal].in .led { opacity: 1; transform: translate(-50%, -50%); }
-  html.js .graph[data-reveal].in.is-on button.node:not(.on), html.js .graph[data-reveal].in.is-on .node.proj { opacity: .4; transition-delay: 0s; }
+  html.js .graph[data-reveal].in.is-on button.node:not(.on):not(.near), html.js .graph[data-reveal].in.is-on .node.proj:not(.near) { opacity: .35; transition-delay: 0s; }
   html.js .graph[data-reveal].settled .node, html.js .graph[data-reveal].settled .led { transition-delay: 0s; }
 }
 
 /* Phones: the graph becomes a list of activities */
 @media (max-width: 760px) {
   .graph { aspect-ratio: auto; display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .edges, .led, .node.me, .node.proj { display: none; }
+  .edges, .led, .node.me, .node.proj, html.js .graph.has-plexus .plexus { display: none; }
   .node, .node.main { --s: 52px; position: relative; left: auto; top: auto; width: auto; margin: 0; flex-direction: row; align-items: center; gap: 14px; text-align: left; }
   .node .icon, .node.main .icon { width: 22px; height: 22px; }
   .node .dot { box-shadow: none; }

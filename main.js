@@ -336,3 +336,123 @@ document.addEventListener("keydown", (e) => {
   addEventListener('pointerup', () => { if (down && down.moved) setTimeout(() => strip.classList.remove('dragging'), 0); down = null; });
   schedule();
 })();
+
+// Off screen: a synaptic plexus. Activities that build the same attribute are linked (the more shared, the stronger),
+// small points drift and join up when close, and signals travel along the links. Hover an activity to fire its links.
+(function () {
+  const graph = document.querySelector('[data-graph]');
+  const cv = graph && graph.querySelector('.plexus');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PAD = 40, BLUE = '31,79,255', GREEN = '25,195,125', INK = '11,18,32';
+  graph.classList.add('has-plexus');
+
+  // Nodes from the page: position in % of the graph, and the attributes listed under each
+  const els = [...graph.querySelectorAll('.node')];
+  const N = els.map((el) => ({
+    el, key: el.dataset.act || (el.classList.contains('me') ? 'me' : 'op'),
+    px: parseFloat(el.style.getPropertyValue('--x')) / 100, py: parseFloat(el.style.getPropertyValue('--y')) / 100,
+    attrs: (el.querySelector('.attrs') || { textContent: '' }).textContent.split('·').map((t) => t.trim()).filter(Boolean),
+    r: 0,
+  }));
+  const by = Object.fromEntries(N.map((n) => [n.key, n]));
+  // Links: me to every activity, chess to open-point, and every pair of activities that share an attribute
+  const L = [];
+  N.forEach((n) => { if (n.attrs.length) L.push({ a: by.me, b: n, shared: [], kind: 'me' }); });
+  L.push({ a: by.chess, b: by.op, shared: [], kind: 'proj' });
+  const acts = N.filter((n) => n.attrs.length);
+  acts.forEach((a, i) => acts.slice(i + 1).forEach((b) => {
+    const shared = a.attrs.filter((t) => b.attrs.includes(t));
+    if (shared.length) L.push({ a, b, shared, kind: 'syn' });
+  }));
+  L.forEach((l, i) => (l.bend = (i % 2 ? 1 : -1) * (l.kind === 'syn' ? .16 : .05)));
+
+  let W = 0, H = 0, dpr = 1;
+  const size = () => {
+    const r = graph.getBoundingClientRect();
+    W = r.width + PAD * 2; H = r.height + PAD * 2; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    N.forEach((n) => { n.x = PAD + n.px * r.width; n.y = PAD + n.py * r.height; n.r = n.el.querySelector('.dot').offsetWidth / 2; });
+  };
+  // Drifting points
+  const P = Array.from({ length: 64 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .00035, vy: (Math.random() - .5) * .00035, s: 1 + Math.random() * 1.6 }));
+  const ctrl = (l) => { const mx = (l.a.x + l.b.x) / 2, my = (l.a.y + l.b.y) / 2, dx = l.b.x - l.a.x, dy = l.b.y - l.a.y; return [mx - dy * l.bend, my + dx * l.bend]; };
+  const at = (l, t, rev) => { const [cx, cy] = ctrl(l); if (rev) t = 1 - t; const u = 1 - t; return [u * u * l.a.x + 2 * u * t * cx + t * t * l.b.x, u * u * l.a.y + 2 * u * t * cy + t * t * l.b.y]; };
+  const pulses = [];
+  const fire = (l, from, col) => pulses.push({ l, rev: l.b === from, t: 0, col, sp: .012 + Math.random() * .006 });
+
+  let active = null, lastFire = 0, lastIdle = 0, run = false, raf;
+  const setActive = (n) => {
+    if (n === active) return;
+    active = n; lastFire = 0;
+    N.forEach((m) => m.el.classList.remove('near'));
+    if (n) L.forEach((l) => { if (l.a === n || l.b === n) (l.a === n ? l.b : l.a).el.classList.add('near'); });
+  };
+  graph.querySelectorAll('button.node').forEach((b) => {
+    const n = N.find((m) => m.el === b);
+    ['mouseenter', 'focus'].forEach((e) => b.addEventListener(e, () => setActive(n)));
+    ['mouseleave', 'blur'].forEach((e) => b.addEventListener(e, () => setActive(N.find((m) => m.el.getAttribute('aria-pressed') === 'true') || null)));
+  });
+
+  const draw = (now) => {
+    ctx.clearRect(0, 0, W, H);
+    // plexus points and their links
+    if (!still) P.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > 1) p.vx *= -1; if (p.y < 0 || p.y > 1) p.vy *= -1; });
+    const pts = P.map((p) => [p.x * W, p.y * H, p.s]);
+    const D = Math.min(110, W / 7);
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+        if (d < D) { ctx.strokeStyle = `rgba(${INK},${(1 - d / D) * .1})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke(); }
+      }
+      N.forEach((n) => {
+        const d = Math.hypot(pts[i][0] - n.x, pts[i][1] - n.y);
+        if (d < D * 1.3 && d > n.r) { ctx.strokeStyle = `rgba(${BLUE},${(1 - d / (D * 1.3)) * .22})`; ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(n.x, n.y); ctx.stroke(); }
+      });
+      ctx.fillStyle = `rgba(${BLUE},.35)`; ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], pts[i][2], 0, 7); ctx.fill();
+    }
+    // links between nodes
+    L.forEach((l) => {
+      const lit = active && (l.a === active || l.b === active);
+      const [cx, cy] = ctrl(l);
+      const base = l.kind === 'me' ? .3 : l.kind === 'proj' ? .8 : .18 + l.shared.length * .12;
+      ctx.strokeStyle = lit ? `rgba(${GREEN},.95)` : `rgba(${l.kind === 'syn' ? BLUE : INK},${active ? base * .35 : base})`;
+      ctx.lineWidth = lit ? 2.5 : l.kind === 'syn' ? .75 + l.shared.length * .5 : 1.5;
+      ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.quadraticCurveTo(cx, cy, l.b.x, l.b.y); ctx.stroke();
+    });
+    // shared attribute names on the hovered activity's links
+    if (active) {
+      ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      L.forEach((l) => {
+        if (!l.shared.length || (l.a !== active && l.b !== active)) return;
+        const [x, y] = at(l, .5), t = l.shared.join(' · '), w = ctx.measureText(t).width + 12;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = `rgba(${GREEN},.95)`; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - 10, w, 20, 10) : ctx.rect(x - w / 2, y - 10, w, 20); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0c6b43'; ctx.fillText(t, x, y + .5);
+      });
+    }
+    // signals
+    if (!still) {
+      if (active && now - lastFire > 650) { lastFire = now; L.forEach((l) => { if (l.a === active || l.b === active) fire(l, active, GREEN); }); }
+      if (!active && now - lastIdle > 900) { lastIdle = now; const l = L[Math.floor(Math.random() * L.length)]; fire(l, Math.random() < .5 ? l.a : l.b, BLUE); }
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i]; p.t += p.sp;
+        if (p.t >= 1) { pulses.splice(i, 1); continue; }
+        const [x, y] = at(p.l, p.t, p.rev), a = Math.sin(Math.PI * p.t);
+        ctx.fillStyle = `rgba(${p.col},${a})`; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
+        const [x2, y2] = at(p.l, Math.max(0, p.t - .05), p.rev);
+        ctx.strokeStyle = `rgba(${p.col},${a * .5})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
+      }
+    }
+    if (run && !still) raf = requestAnimationFrame(draw);
+  };
+  const start = () => { if (run) return; run = true; raf = requestAnimationFrame(draw); };
+  const stop = () => { run = false; cancelAnimationFrame(raf); };
+  size(); draw(0);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (!run) draw(performance.now()); }).observe(graph);
+  if (still) { graph.addEventListener('mouseover', () => draw(0)); graph.addEventListener('focusin', () => requestAnimationFrame(() => draw(0))); graph.addEventListener('mouseout', () => requestAnimationFrame(() => draw(0))); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => (es[0].isIntersecting ? start() : stop())).observe(graph);
+  else start();
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+})();
